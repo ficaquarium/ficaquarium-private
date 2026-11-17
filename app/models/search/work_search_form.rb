@@ -15,6 +15,7 @@ class WorkSearchForm
     :complete,
     :crossover,
     :single_chapter,
+    :hide_abandoned,
     :word_count,
     :hits,
     :kudos_count,
@@ -147,6 +148,9 @@ class WorkSearchForm
     end
     if %w(1 true).include?(self.single_chapter.to_s)
       summary << "Single Chapter"
+    end
+    if %w(1 true).include?(self.hide_abandoned.to_s)
+      summary << "Excluding Abandoned"
     end
     if @options[:language_id].present?
       language = Language.find_by(short: @options[:language_id])

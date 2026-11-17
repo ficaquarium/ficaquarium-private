@@ -74,6 +74,12 @@
         <%= f.check_box :single_chapter %>
       </dd>
       <dt>
+        <%= f.label :hide_abandoned, ts("Hide abandoned works") %>
+      </dt>
+      <dd>
+        <%= f.check_box :hide_abandoned %>
+      </dd>
+      <dt>
         <%= f.label :word_count, ts("Word Count") %>
         <%= link_to_help "work-search-numerical-help" %>
       </dt>

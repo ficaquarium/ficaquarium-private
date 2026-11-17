@@ -65,6 +65,7 @@ class WorkIndexer < Indexer
         restricted: { type: "boolean" },
         hidden_by_admin: { type: "boolean" },
         complete: { type: "boolean" },
+        abandoned: { type: "boolean" },
         in_anon_collection: { type: "boolean" },
         in_unrevealed_collection: { type: "boolean" }
       }
@@ -79,7 +80,7 @@ class WorkIndexer < Indexer
         :major_version, :minor_version, :posted, :restricted,
         :title, :summary, :notes, :word_count, :hidden_by_admin, :revised_at,
         :title_to_sort_on, :backdate, :endnotes,
-        :imported_from_url, :complete, :work_skin_id, :in_anon_collection,
+        :imported_from_url, :complete, :abandoned, :work_skin_id, :in_anon_collection,
         :in_unrevealed_collection,
       ],
       methods: [

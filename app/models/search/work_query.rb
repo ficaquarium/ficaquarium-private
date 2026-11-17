@@ -31,8 +31,13 @@ class WorkQuery < Query
     @exclusion_filters ||= [
       tag_exclusion_filter,
       named_tag_exclusion_filter,
-      blocked_users_exclusion_filter
+      blocked_users_exclusion_filter,
+      abandoned_exclusion_filter
     ].flatten.compact
+  end
+
+  def abandoned_exclusion_filter
+    term_filter(:abandoned, true) if options[:hide_abandoned].present?
   end
 
   # drop blocked users
