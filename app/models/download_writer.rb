@@ -1,6 +1,8 @@
 require "open3"
 
 class DownloadWriter
+  include HtmlCleaner
+
   attr_reader :download, :work
 
   def initialize(download)
@@ -19,7 +21,7 @@ class DownloadWriter
       http_host: ArchiveConfig.APP_HOST,
       https: true
     )
-    renderer.render(
+    html = renderer.render(
       template: "downloads/show",
       layout: "barebones",
       assigns: {
@@ -28,6 +30,7 @@ class DownloadWriter
         chapters: download.chapters
       }
     )
+    strip_images(html, keep_src: false)
   end
 
   private
