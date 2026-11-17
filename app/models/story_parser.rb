@@ -90,7 +90,7 @@ class StoryParser
             works << work
           else
             failed_urls << url
-            errors << work.errors.values.join(", ")
+            errors << work.errors.full_messages.join(", ")
             work.delete if work
           end
         elsif response[:status] == :already_imported
@@ -180,7 +180,7 @@ class StoryParser
           works << work
         else
           failed_urls << url
-          errors << work.errors.values.join(", ")
+          errors << work.errors.full_messages.join(", ")
           work.delete if work
         end
       rescue Timeout::Error
@@ -206,8 +206,8 @@ class StoryParser
     @options = options
     source = get_source_if_known(CHAPTERED_STORY_LOCATIONS, location)
     if source.nil?
-      story = download_text(location)
-      work = parse_story(story, location, options)
+      story = download_text(otwarchive_full_work_url(location) || location)
+      work = parse_story_from_otwarchive(story, location, options) || parse_story(story, location, options)
     else
       work = download_and_parse_chaptered_story(source, location, options)
     end
@@ -741,6 +741,91 @@ class StoryParser
     work_params
   end
 
+  def otwarchive_full_work_url(location)
+    m = location.to_s.match(%r{\A(https?://[^/?#]+)/(?:collections/[^/]+/)?works/(\d+)}i)
+    "#{m[1]}/works/#{m[2]}?view_adult=true&view_full_work=true" if m
+  end
+
+  def parse_story_from_otwarchive(story, location, options = {})
+    doc = Nokogiri::HTML5.parse(story.to_s) rescue nil
+    return unless doc&.at_css("#workskin") && doc.at_css("dl.work.meta")
+
+    base = location.to_s.split("?").first
+    doc.css("#workskin a[href]").each do |link|
+      next if link["href"].blank? || link["href"].start_with?("#")
+      link["href"] = URI.join(base, link["href"]).to_s rescue nil
+    end
+
+    inner = ->(node) { node&.inner_html.to_s.strip.presence }
+    tags = ->(type) { doc.css("dl.work.meta dd.#{type}.tags a.tag").map { |a| a.text.squish }.reject(&:blank?) }
+    preface = doc.at_css("#workskin > .preface") || doc
+    published = (Date.parse(doc.at_css("dl.stats dd.published").text) rescue nil)
+    updated = (Date.parse(doc.at_css("dl.stats dd.status").text) rescue nil)
+
+    params = {
+      title: preface.at_css("h2.title")&.text&.squish,
+      summary: inner.call(preface.at_css(".summary blockquote.userstuff")),
+      notes: inner.call(preface.at_css(".notes blockquote.userstuff")),
+      endnotes: inner.call(doc.at_css("#work_endnotes blockquote.userstuff"))
+    }
+
+    if options[:detect_tags] != false
+      freeform = tags.call("freeform")
+      rating, extra = otwarchive_canonical_only(tags.call("rating"), Rating)
+      freeform += extra
+      warnings, extra = otwarchive_canonical_only(tags.call("warning"), ArchiveWarning)
+      freeform += extra
+      categories, extra = otwarchive_canonical_only(tags.call("category"), Category)
+      freeform += extra
+      params.merge!(
+        rating_string: rating.first,
+        archive_warning_string: warnings.join(", "),
+        category_string: categories.join(", "),
+        fandom_string: tags.call("fandom").join(", "),
+        relationship_string: tags.call("relationship").join(", "),
+        character_string: tags.call("character").join(", "),
+        freeform_string: freeform.uniq.join(", ")
+      )
+    end
+
+    chapters =
+      if (single = doc.at_css("#chapters > div.userstuff"))
+        [{ content: single.inner_html }]
+      else
+        doc.css("#chapters > div.chapter").map do |ch|
+          body = ch.at_css("div.userstuff[role=article]") || ch.at_css("div.userstuff")
+          next unless body
+          body.css("h3.landmark").each(&:remove)
+          title = ch.at_css(".chapter.preface h3.title")&.text&.squish.to_s.sub(/\AChapter\s+\d+\s*:?\s*/i, "")
+          {
+            title: title.presence,
+            summary: inner.call(ch.at_css(".chapter.preface .summary blockquote.userstuff")),
+            notes: inner.call(ch.at_css(".chapter.preface .notes:not(.end) blockquote.userstuff")),
+            endnotes: inner.call(ch.at_css(".chapter.preface.end .notes blockquote.userstuff, .end.notes blockquote.userstuff")),
+            content: body.inner_html
+          }
+        end.compact
+      end
+    return if chapters.empty?
+
+    chapters.each_with_index do |ch, i|
+      ch.compact!
+      ch[:content] = clean_storytext(ch[:content])
+      ch[:published_at] = (i == chapters.size - 1 ? updated || published : published) if published
+    end
+
+    work = Work.new(sanitize_params(params.compact.merge(chapter_attributes: chapters.first)))
+    chapters.drop(1).each do |ch|
+      work.chapters << set_chapter_attributes(work, Chapter.new(sanitize_params(ch)))
+    end
+    set_work_attributes(work, location, options)
+  end
+
+  def otwarchive_canonical_only(names, klass)
+    names = names.map { |name| name.match?(/\AGen(eral)?\b/i) ? "Gen" : name } if klass == Category
+    names.uniq.partition { |name| klass.where(name: name, canonical: true).exists? }
+  end
+
   # Move and/or copy any meta attributes that need to be on the chapter rather
   # than on the work itself
   def shift_chapter_attributes(work_params)
@@ -766,7 +851,8 @@ class StoryParser
   def scan_text_for_meta(text, detect_tags = true)
     # break up the text with some extra newlines to make matching more likely
     # and strip out some tags
-    text = text.gsub(/<br/, "\n<br")
+    text = text.gsub(%r{<(style|script)\b.*?</\1\s*>|<!--.*?-->}mi, "")
+    text.gsub!(/<br/, "\n<br")
     text.gsub!(/<p/, "\n<p")
     text.gsub!(/<\/?(label|span|div|b)(.*?)?>/, '')
 
@@ -820,7 +906,7 @@ class StoryParser
                  Net::HTTP.new(uri.hostname, uri.port)
                end
         http.use_ssl = true if uri.scheme == "https"
-        response = http.start { |h| h.request_get(uri.path.presence || "/") }
+        response = http.start { |h| h.request_get(uri.request_uri.presence || "/") }
 
         case response
         when Net::HTTPSuccess
