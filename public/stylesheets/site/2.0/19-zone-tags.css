@@ -37,7 +37,7 @@ dl.nomination {
 }
 
 .nomination dt {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   width: 50%;
 }
 

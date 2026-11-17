@@ -6,7 +6,7 @@ https://otwcode.github.io/docs/classes-taxonomy.html#types
 /* TYPE: TAGS */
 
 a.tag {
-  color: #111;
+  color: var(--fa-fg-111111);
   line-height: 1.5;
   text-decoration: none;
   padding: 0;
@@ -14,8 +14,8 @@ a.tag {
 }
 
 a.tag:hover, .listbox .heading a.tag:visited:hover {
-  background: #900;
-  color: #fff;
+  background: var(--fa-bg-990000);
+  color: var(--fa-fg-ffffff);
 }
 
 .tags li {
@@ -45,49 +45,49 @@ ul.cloud {
 }
 
 a.cloud1 {
-  color: #200;
+  color: var(--fa-fg-220000);
   font-size: 0.625em;
   font-weight: 100;
 }
 
 a.cloud2 {
-  color: #300;
+  color: var(--fa-fg-330000);
   font-size: 0.75em;
   font-weight: 200;
 }
 
 a.cloud3 {
-  color: #400;
+  color: var(--fa-fg-440000);
   font-size: 0.875em;
   font-weight: 300;
 }
 
 a.cloud4 {
-  color: #500;
+  color: var(--fa-fg-550000);
   font-size: 1em;
   font-weight: 400;
 }
 
 a.cloud5 {
-  color: #600;
+  color: var(--fa-fg-660000);
   font-size: 1.125em;
   font-weight: 500;
 }
 
 a.cloud6 {
-  color: #700;
+  color: var(--fa-fg-770000);
   font-size: 1.5em;
   font-weight: 600;
 }
 
 a.cloud7 {
-  color: #800;
+  color: var(--fa-fg-880000);
   font-size: 1.875em;
   font-weight: 700;
 }
 
 a.cloud8 {
-  color: #900;
+  color: var(--fa-fg-990000);
   font-size: 2.25em;
   font-weight: 800;
 }
@@ -97,7 +97,7 @@ https://otwcode.github.io/docs/classes-taxonomy.html#grouping-and-spacing
 */
 
 .wrapper:has(> table, > .meta) {
-    box-shadow: 1px 1px 5px #aaa;
+    box-shadow: 1px 1px 5px var(--fa-bd-aaaaaa);
 }
 
 #outer.wrapper {
@@ -142,7 +142,7 @@ dl.index dd {
   margin: 0 0.25em 0.643em 2.5em;
   padding: 0.375em 0.15em 0.15em;
   overflow: visible;
-  background: #ededed;
+  background: var(--fa-bg-ededed);
 }
 
 dl.index > dd:after {
@@ -167,14 +167,14 @@ form dl.index {
 /* TYPES */
 
 a.rss span {
-  background: url("/images/imageset.png") no-repeat -150px -275px;
+  background: url("/images/icons/rss.svg?v=1") no-repeat 0 50% / 14px 14px;
   padding-left: 16px;
 }
 
 a.work {
-  font: 100 1.143em/1.125 Georgia, serif;
+  font: 100 1.143em/1.125 'Alegreya Sans', Georgia, serif;
   margin: 0.5em 0;
-  color: #900;
+  color: var(--fa-fg-990000);
 }
 
 .warning, .warnings, span.byline, a.user {
@@ -182,11 +182,11 @@ a.work {
 }
 
 li.relationships a {
-  background: #eee;
+  background: var(--fa-bg-eeeeee);
 }
 
 .actions .reindex a {
-  border-bottom: 3px solid #900;
+  border-bottom: 3px solid var(--fa-bd-990000);
 }
 
 .series.footnote {
@@ -197,7 +197,7 @@ li.relationships a {
 /* circle dividers for series navigation on works */
 
 span.series .divider {
-  color: #777;
+  color: var(--fa-fg-777777);
 }
 
 span.series .previous + .divider:before {
@@ -209,7 +209,7 @@ span.series .position + .divider:after {
 }
 
 p.kudos {
-  background: url("/images/imageset.png") no-repeat -111px -580px;
+  background: url("/images/imageset.png?v=3") no-repeat -111px -580px;
   padding: 0.5em 0.5em 0.5em 60px;
   margin: 2em 0;
   min-height: 50px;
@@ -223,8 +223,8 @@ p.kudos {
 /* QR codes should always be displayed as black on white to ensure contrast and compatibility, even in dark mode. They also need a quiet zone. */
 /* TODO: Check that this is okay in Reversi/Dark Mode. */
 p.qr svg {
-  background: #fff;
-  border: 1em solid #fff;
+  background: var(--fa-bg-ffffff);
+  border: 1em solid var(--fa-bd-ffffff);
 }
 
 .icon {
@@ -267,7 +267,7 @@ dl.stats dd {
 }
 
 .statistics .index li:nth-of-type(even) {
-  background: #eee;
+  background: var(--fa-bg-eeeeee);
 }
 
 .statistics.chart svg > g:last-child {

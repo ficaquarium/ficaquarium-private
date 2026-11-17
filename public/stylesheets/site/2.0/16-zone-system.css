@@ -29,8 +29,8 @@ SUBSECTIONS:
 }
 
 .splash .module h3 {
-  border-bottom: 1px solid #c8c8c8;
-  color: #900;
+  border-bottom: 1px solid var(--fa-bd-c8c8c8);
+  color: var(--fa-fg-990000);
   font-size: 1.714em;
 }
 
@@ -71,7 +71,7 @@ SUBSECTIONS:
 }
 
 .splash .browse li a:before {
-  color: #900;
+  color: var(--fa-fg-990000);
   content: "\00BB";
   padding: 0 0.25em 0 0;
 }
@@ -95,11 +95,11 @@ SUBSECTIONS:
 }
 
 .splash .favorite li:nth-of-type(odd) a {
-  background: #eee;
+  background: var(--fa-bg-eeeeee);
 }
 
 .splash .favorite li:nth-of-type(odd) a:hover, .splash .favorite li:nth-of-type(odd) a:focus {
-  background: #900;
+  background: var(--fa-bg-990000);
 }
 
 /* module: intro */
@@ -122,8 +122,8 @@ SUBSECTIONS:
 }
 
 .splash .module div.account {
-  background: #eaeaea;
-  border: 1px solid #ccc;
+  background: var(--fa-bg-eaeaea);
+  border: 1px solid var(--fa-bd-cccccc);
     border-radius: 0.5em;
     box-sizing: border-box;
 }
@@ -154,7 +154,7 @@ SUBSECTIONS:
 /* module: news */
 
 .splash .news li {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--fa-bd-eeeeee);
 }
 
 .splash .news li:last-of-type {
@@ -236,7 +236,7 @@ SUBSECTIONS:
 
 .authentication fieldset {
   background: transparent;
-  border: 1px solid #ddd;
+  border: 1px solid var(--fa-bd-dddddd);
     box-shadow: none;
 }
 
@@ -348,7 +348,7 @@ For practicality, /archive_faqs are also .docs and .support and have the .userst
 }
 
 .faq .categories h3 {
-  border-bottom: 0.25em double #333;
+  border-bottom: 0.25em double var(--fa-bd-333333);
   margin-top: 1.929em;
 }
 
@@ -374,7 +374,7 @@ For practicality, /archive_faqs are also .docs and .support and have the .userst
 }
 
 .faq .example, .guideline .example {
-  border: 1px solid #c2d2df;
+  border: 1px solid var(--fa-bd-c2d2df);
 }
 
 .faq .userstuff nav.toc {
@@ -388,7 +388,7 @@ For practicality, /archive_faqs are also .docs and .support and have the .userst
 }
 
 .tos .userstuff nav.toc > details > summary {
-  border-bottom: 0.25em double #333;
+  border-bottom: 0.25em double var(--fa-bd-333333);
 }
 
 .tos .userstuff nav.toc > details > summary h3 {
@@ -400,7 +400,7 @@ For practicality, /archive_faqs are also .docs and .support and have the .userst
 }
 
 #tos_prompt {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   bottom: 0;
   margin: 0;
   overflow-y: scroll;
@@ -413,8 +413,8 @@ For practicality, /archive_faqs are also .docs and .support and have the .userst
 }
 
 #tos_prompt .heading {
-  background: #900;
-  color: #fff;
+  background: var(--fa-bg-990000);
+  color: var(--fa-fg-ffffff);
   display: block;
   margin: 0;
   padding: 0.125em 0;
@@ -457,15 +457,15 @@ For practicality, /archive_faqs are also .docs and .support and have the .userst
 }
 
 #tos_prompt [disabled] {
-  background: #ccc;
+  background: var(--fa-bg-cccccc);
     box-shadow: none;
 }
 
 /* 8. ZONE: SYSTEM: PROXY NOTICE */
 
 #proxy-notice {
-  background: #efd1d1;
-  border-bottom: 1px solid #900;
+  background: var(--fa-bg-efd1d1);
+  border-bottom: 1px solid var(--fa-bd-990000);
   font-size: 0.875em;
 }
 

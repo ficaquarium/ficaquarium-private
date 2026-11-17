@@ -12,8 +12,8 @@
 }
 
 #dashboard, #dashboard.own {
-  border-bottom: 10px solid #900;
-  border-top: 10px solid #900;
+  border-bottom: 10px solid var(--fa-bd-990000);
+  border-top: 10px solid var(--fa-bd-990000);
   padding: 0.5em 0;
     border-radius: 0.25em;
 }
@@ -35,9 +35,9 @@
 }
 
 #dashboard .secondary {
-  background: #eee;
+  background: var(--fa-bg-eeeeee);
   padding: 0.375em 0 0.625em;
-    box-shadow: inset 2px 2px 5px #bbb;
+    box-shadow: inset 2px 2px 5px var(--fa-bd-bbbbbb);
 }
 
 #dashboard .secondary a {

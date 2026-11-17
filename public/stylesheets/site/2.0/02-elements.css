@@ -22,23 +22,24 @@ html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockq
 /* The global rules for normal elements */
 
 body {
-  font: 100%/1.125 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
+  font: 100%/1.125 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
+  letter-spacing: 0.05em;
 }
 
 a, a:link, a:visited:hover {
-  color: #111;
+  color: var(--fa-fg-111111);
   text-decoration: none;
   border-bottom: 1px solid;
 }
 
 a:visited {
-  color: #666;
+  color: var(--fa-fg-666666);
   text-decoration: none;
   border-bottom: 1px dashed;
 }
 
 a:hover {
-  color: #999;
+  color: var(--fa-fg-999999);
 }
 
 a:active, a:focus, button:focus {
@@ -54,7 +55,7 @@ a:focus img {
 }
 
 h1, h2, h3, h4, h5, h6, .heading {
-  font-family: Georgia, serif;
+  font-family: 'Alegreya Sans', Georgia, serif;
   font-weight: 400;
     word-wrap: break-word;
 }
@@ -118,7 +119,7 @@ hr {
 }
 
 blockquote, pre, address {
-  font: 1em 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif;
+  font: 1em 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif;
   margin: 0.643em;
 }
 
@@ -191,7 +192,7 @@ https://otwcode.github.io/docs/patterns/tables.html
 */
 
 table {
-  background: #ddd;
+  background: var(--fa-bg-dddddd);
   border-collapse: collapse;
   margin: auto;
   width: 100%;
@@ -208,13 +209,13 @@ caption {
 }
 
 thead, tfoot {
-  border-bottom: 2px solid #bbb;
+  border-bottom: 2px solid var(--fa-bd-bbbbbb);
   padding: 0.643em;
   vertical-align: top;
 }
 
 tfoot td {
-  border-top: 1px solid #bbb;
+  border-top: 1px solid var(--fa-bd-bbbbbb);
 }
 
 td th {
@@ -222,7 +223,7 @@ td th {
 }
 
 tbody tr {
-  border-bottom: 1px solid #fff;
+  border-bottom: 1px solid var(--fa-bd-ffffff);
 }
 
 td {
@@ -235,13 +236,13 @@ th {
 }
 
 thead td {
-  background: #ddd;
-  border-bottom: 1px solid #fff;
+  background: var(--fa-bg-dddddd);
+  border-bottom: 1px solid var(--fa-bd-ffffff);
 }
 
 th, tr:hover, col.name {
-  background: #fff;
-  border: 1px solid #bbb;
+  background: var(--fa-bg-ffffff);
+  border: 1px solid var(--fa-bd-bbbbbb);
   padding: 0.15em 0.5em 0.25em;
   vertical-align: top;
 }

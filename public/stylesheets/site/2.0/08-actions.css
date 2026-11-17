@@ -21,8 +21,8 @@ ul.actions {
 }
 
 .actions a, .actions a:link, .action, .action:link, .actions button, .actions input, input[type="submit"], button, .current, .actions label {
-  background: #eee;
-  color: #444;
+  background: var(--fa-bg-eeeeee);
+  color: var(--fa-fg-444444);
   width: auto;
   font-weight: 400;
   font-size: 100%;
@@ -35,19 +35,19 @@ ul.actions {
   overflow: visible;
   position: relative;
   text-decoration: none;
-  border: 1px solid #bbb;
-  border-bottom: 1px solid #aaa;
-    background-image: -moz-linear-gradient(#fff 2%,#ddd 95%, #bbb 100%);
-    background-image: -webkit-linear-gradient(#fff 2%,#ddd 95%, #bbb 100%);
-    background-image: -o-linear-gradient(#fff 2%,#ddd 95%, #bbb 100%);
-    background-image: -ms-linear-gradient(#fff 2%,#ddd 95%, #bbb 100%);
-    background-image: linear-gradient(#fff 2%,#ddd 95%, #bbb 100%);
+  border: 1px solid var(--fa-bd-bbbbbb);
+  border-bottom: 1px solid var(--fa-bd-aaaaaa);
+    background-image: -moz-linear-gradient(var(--fa-bg-ffffff) 2%,var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
+    background-image: -webkit-linear-gradient(var(--fa-bg-ffffff) 2%,var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
+    background-image: -o-linear-gradient(var(--fa-bg-ffffff) 2%,var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
+    background-image: -ms-linear-gradient(var(--fa-bg-ffffff) 2%,var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
+    background-image: linear-gradient(var(--fa-bg-ffffff) 2%,var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
     border-radius: 0.25em;
     box-shadow: none;
 }
 
 button {
-  font-family: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
+  font-family: 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
   box-sizing: content-box;
 }
 
@@ -84,31 +84,31 @@ ol.pagination, div.pagination, ol.year {
 }
 
 .actions a:visited, .action:visited, .action a:link, .action a:visited {
-  color: #111;
+  color: var(--fa-fg-111111);
 }
 
 .actions a:hover, .actions button:hover, .actions input:hover, .actions a:focus, .actions button:focus, .actions input:focus, label.action:hover, .action:hover, .action:focus {
-  color: #900;
-  border-top: 1px solid #999;
-  border-left: 1px solid #999;
-    box-shadow: inset 2px 2px 2px #bbb;
+  color: var(--fa-fg-990000);
+  border-top: 1px solid var(--fa-bd-999999);
+  border-left: 1px solid var(--fa-bd-999999);
+    box-shadow: inset 2px 2px 2px var(--fa-bd-bbbbbb);
 }
 
 .actions a:active, .current, a.current, a:link.current, .current a:visited {
-  color: #111;
-  background: #ccc;
-  border-color: #fff;
-    box-shadow: inset 1px 1px 3px #333;
+  color: var(--fa-fg-111111);
+  background: var(--fa-bg-cccccc);
+  border-color: var(--fa-bd-ffffff);
+    box-shadow: inset 1px 1px 3px var(--fa-bd-333333);
 }
 
 .actions label.disabled {
-  background: #ccc;
+  background: var(--fa-bg-cccccc);
 }
 
 .actions .disabled select {
    background: transparent;
-   color: #111;
-   border-color: #aaa;
+   color: var(--fa-fg-111111);
+   border-color: var(--fa-bd-aaaaaa);
  }
 
 .actions li a, .actions li button, .actions li input, .actions li input[type="submit"], .actions li .current, .actions li label {
@@ -117,7 +117,7 @@ ol.pagination, div.pagination, ol.year {
 
 .delete a, span.delete {
   border: 0;
-  color: #900;
+  color: var(--fa-fg-990000);
   font-weight: 900;
   margin-right: 0.375em;
   padding: 0 0.1em 0.15em;
@@ -145,15 +145,15 @@ h2.landmark {
 }
 
 .secondary {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   position: absolute;
   z-index: 54; /* lower than the z-index of #header .menu */
-  border: 2px solid #bbb;
+  border: 2px solid var(--fa-bd-bbbbbb);
   margin: auto;
   padding: 0 0.375em;
   overflow: hidden;
   right: 2.5em;
-    box-shadow: 2px 2px 5px #bbb;
+    box-shadow: 2px 2px 5px var(--fa-bd-bbbbbb);
     border-radius: 0.15em;
 }
 
@@ -165,7 +165,7 @@ legend .action:link {
 
 .heading .actions, .heading .action, .heading span.actions {
   height: auto;
-  font: 100 75%/1.286 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
+  font: 100 75%/1.286 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
   padding: 0.15em 0.375em;
 }
 
@@ -234,9 +234,9 @@ dl.index p.actions {
 /* The next two rule sets move the default .secondary style to the secondary's
 parent when JavaScript is disabled and put it back when it's enabled. */
 .work.navigation .download, .javascript .work.navigation .download .secondary {
-  background: #fff;
-  border: 2px solid #bbb;
-    box-shadow: 2px 2px 5px #bbb;
+  background: var(--fa-bg-ffffff);
+  border: 2px solid var(--fa-bd-bbbbbb);
+    box-shadow: 2px 2px 5px var(--fa-bd-bbbbbb);
 }
 
 .work.navigation .download .secondary, .javascript .work.navigation .download {

@@ -11,7 +11,7 @@ System messages use the following colours:
 
 /* We don't generally chain class selectors, but Devise's non-customizable .alert class conflicts with ours, making it necessary here */
 .required, .error, .alert.flash {
-  color: #900;
+  color: var(--fa-fg-990000);
 }
 
 .footnote {
@@ -30,8 +30,8 @@ div.error {
 }
 
 .notice, .comment_notice, .kudos_notice, ul.notes, .caution, .error, .comment_error, .kudos_error, .alert.flash {
-  background: #d1e1ef;
-  border: 1px solid #c2d2df;
+  background: var(--fa-bg-d1e1ef);
+  border: 1px solid var(--fa-bd-c2d2df);
   margin: 0.643em auto;
   padding: 0.25em 0.375em;
   clear: right;
@@ -41,14 +41,20 @@ div.error {
 }
 
 .caution {
-  background: #ffe34e;
-  color: #000;
-  border-color: #d89e36;
+  background: var(--fa-bg-ffe34e);
+  color: var(--fa-fg-000000);
+  border-color: var(--fa-bd-d89e36);
+}
+
+@media (prefers-color-scheme: dark) {
+  .caution {
+    box-shadow: none;
+  }
 }
 
 .error, .comment_error, .kudos_error, .alert.flash {
-  background: #efd1d1;
-  border-color: #900;
+  background: var(--fa-bg-efd1d1);
+  border-color: var(--fa-bd-990000);
     box-shadow: 1px 1px 2px;
 }
 
@@ -58,7 +64,7 @@ p.notes, p.note {
 }
 
 form .notice, form ul.notes {
-    box-shadow: 0px 0 3px #fff;
+    box-shadow: 0px 0 3px var(--fa-bd-ffffff);
 }
 
 .notice p {
@@ -91,8 +97,8 @@ textual information. Unlike the figure element, the content cannot be removed
 from the main flow. */
 
 .annotation {
-  background: #eee;
-  border: 1px solid #ccc;
+  background: var(--fa-bg-eeeeee);
+  border: 1px solid var(--fa-bd-cccccc);
   float: none;
   line-height: 1;
   margin: 0.643em auto;
@@ -148,9 +154,9 @@ Set by an admin, these banners appear on every page until the user dismisses the
 }
 
 .announcement .userstuff {
-  background: #d1e1ef;
-  border: 1px solid #c2d2df;
-  color: #333;
+  background: var(--fa-bg-d1e1ef);
+  border: 1px solid var(--fa-bd-c2d2df);
+  color: var(--fa-fg-333333);
   margin: 0 2em;
   padding: 0.375em 0.75em;
   text-align: left;
@@ -170,8 +176,8 @@ Set by an admin, these banners appear on every page until the user dismisses the
 }
 
 .announcement .action {
-  background: #fff none;
-  border: 1px solid #bbb;
+  background: var(--fa-bg-ffffff) none;
+  border: 1px solid var(--fa-bd-bbbbbb);
   padding: 0.25em 0.5em;
     border-radius: 2em;
 }
@@ -185,23 +191,23 @@ Set by an admin, these banners appear on every page until the user dismisses the
 }
 
 .event .userstuff {
-  background: #700;
-  border-color: #600;
-  color: #fff;
-    background-image: -moz-linear-gradient(top, #700 0%, #a00 100%);
-    background-image: -webkit-linear-gradient(top, #700 0%, #a00 100%);
-    background-image: -o-linear-gradient(top, #700 0%, #a00 100%);
-    background-image: linear-gradient(to bottom, #700 0%, #a00 100%);
+  background: var(--fa-bg-770000);
+  border-color: var(--fa-bd-660000);
+  color: var(--fa-fg-ffffff);
+    background-image: -moz-linear-gradient(top, var(--fa-bg-770000) 0%, var(--fa-bg-aa0000) 100%);
+    background-image: -webkit-linear-gradient(top, var(--fa-bg-770000) 0%, var(--fa-bg-aa0000) 100%);
+    background-image: -o-linear-gradient(top, var(--fa-bg-770000) 0%, var(--fa-bg-aa0000) 100%);
+    background-image: linear-gradient(to bottom, var(--fa-bg-770000) 0%, var(--fa-bg-aa0000) 100%);
 }
 
 .event .userstuff a {
-  color: #eee;
+  color: var(--fa-fg-eeeeee);
 }
 
 .alert .userstuff {
-  background: #fece3f;
-  border-color: #edb202;
-  color: #333;
+  background: var(--fa-bg-fece3f);
+  border-color: var(--fa-bd-edb202);
+  color: var(--fa-fg-333333);
 }
 
 /* thermometer JavaScript widget for fundraising drives
@@ -219,12 +225,12 @@ progress indicator colors are set in application.js
 }
 
 .announcement .thermometer .track {
-  background: #fff;
-  border: 1px solid #aaa;
+  background: var(--fa-bg-ffffff);
+  border: 1px solid var(--fa-bd-aaaaaa);
   height: 1.25em;
   margin: 0 auto;
   position: relative;
-    background-image: linear-gradient(to bottom, #fff 0%, #f3f3f3 50%, #ededed 51%, #fff 100%);
+    background-image: linear-gradient(to bottom, var(--fa-bg-ffffff) 0%, var(--fa-bg-f3f3f3) 50%, var(--fa-bg-ededed) 51%, var(--fa-bg-ffffff) 100%);
 }
 
 .announcement .thermometer .progress {
@@ -261,8 +267,8 @@ IN REVIEW: this block is very old (2008), a bit wonky and has an unexpected effe
 */
 
 span.symbol {
-  color: #2a547c;
-  font-family: Georgia, serif;
+  color: var(--fa-fg-2a547c);
+  font-family: 'Alegreya Sans', Georgia, serif;
   border: 1px solid;
   vertical-align: super;
     border-radius: 0.75em;
@@ -278,15 +284,15 @@ span.symbol span {
 }
 
 .question a:hover {
-  background: #2a547c;
-  border-color: #d1e1ef;
-  color: #fff;
+  background: var(--fa-bg-2a547c);
+  border-color: var(--fa-bd-d1e1ef);
+  color: var(--fa-fg-ffffff);
   cursor: help;
 }
 
 span.question {
-  background: #d1e1ef;
-  border-color: #2a547c;
+  background: var(--fa-bg-d1e1ef);
+  border-color: var(--fa-bd-2a547c);
     box-shadow: -1px -1px 2px rgba(0,0,0,0.25);
 }
 
@@ -310,7 +316,7 @@ dl#symbols-key dd {
 }
 
 #symbols-key dl {
-  border: 1px solid #ddd;
+  border: 1px solid var(--fa-bd-dddddd);
   margin-bottom: 1.286em;
   padding: 0.15em;
 }

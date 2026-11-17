@@ -55,7 +55,7 @@ li.blurb:after, .blurb .blurb:after {
 }
 
 .blurb h4 a:link, .blurb h4 img {
-  color: #900;
+  color: var(--fa-fg-990000);
   vertical-align: bottom;
 }
 
@@ -138,87 +138,87 @@ li.blurb:after, .blurb .blurb:after {
 /* icon image replacement */
 
 .required-tags .rating-general-audience {
-  background: url("/images/imageset.png") -50px -25px;
+  background: url("/images/icons/rating-general-audience.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .rating-explicit {
-  background: url("/images/imageset.png") -25px -25px;
+  background: url("/images/icons/rating-explicit.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .rating-mature {
-  background: url("/images/imageset.png") -75px -25px;
+  background: url("/images/icons/rating-mature.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .rating-notrated, .required-tags .category-none, .required-tags .warning-no, .status .count {
-  background: url("/images/imageset.png") -150px 0px;
+  background: url("/images/icons/rating-notrated.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .rating-teen {
-  background: url("/images/imageset.png") 0px -25px;
+  background: url("/images/icons/rating-teen.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .category-femslash {
-  background: url("/images/imageset.png") -25px 0px;
+  background: url("/images/icons/category-femslash.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .category-gen {
-  background: url("/images/imageset.png") -50px 0px;
+  background: url("/images/icons/category-gen.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .category-slash {
-  background: url("/images/imageset.png") 0px 0px;
+  background: url("/images/icons/category-slash.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .category-het {
-  background: url("/images/imageset.png") -75px 0px;
+  background: url("/images/icons/category-het.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .category-multi {
-  background: url("/images/imageset.png") -100px -0px;
+  background: url("/images/icons/category-multi.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .category-other {
-  background: url("/images/imageset.png") -125px 0px;
+  background: url("/images/icons/category-other.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .complete-no {
-  background: url("/images/imageset.png") -100px -25px;
+  background: url("/images/icons/complete-no.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .complete-yes {
-  background: url("/images/imageset.png") -175px -25px;
+  background: url("/images/icons/complete-yes.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .complete-abandoned {
-  background: url("/images/icons/complete-abandoned.svg") no-repeat 0 0 / contain;
+  background: url("/images/icons/complete-abandoned.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .warning-yes {
-  background: url("/images/imageset.png") -150px -25px;
+  background: url("/images/icons/warning-yes.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .warning-choosenotto {
-  background: url("/images/imageset.png") -125px -25px;
+  background: url("/images/icons/warning-choosenotto.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .required-tags .external-work {
-  background: url("/images/imageset.png") -75px -50px;
+  background: url("/images/icons/warning-external-work.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .status .private .text {
-  background: url("/images/imageset.png") -175px -50px;
+  background: url("/images/icons/bookmark-private.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .status .public {
-  background: url("/images/imageset.png") -125px -50px;
+  background: url("/images/icons/bookmark-public.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .status .hidden {
-  background: url("/images/imageset.png") -150px -50px;
+  background: url("/images/icons/bookmark-hidden.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .status .rec {
-  background: url("/images/imageset.png") -100px -50px;
+  background: url("/images/icons/bookmark-rec.svg?v=1") no-repeat 0 0 / contain;
 }
 
 /* == END icon block rules == */
@@ -246,19 +246,19 @@ eg collections, users, skins, instead of the 4-icon list
 */
 
 .picture .header {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--fa-bd-cccccc);
 }
 
 .index .skins .icon {
-  background: url("/images/imageset.png") 0px -580px;
+  background: url("/images/icons/icon-skins.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .index .mystery .icon {
-  background: url("/images/imageset.png") -110px -525px;
+  background: url("/images/icons/icon-mystery.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .index .tag .icon, .index .tagset .icon {
-  background: url("/images/imageset.png") -55px -580px;
+  background: url("/images/icons/icon-tag.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .picture .icon img, .index .picture .icon {
@@ -288,7 +288,7 @@ blurbs on the manage collection items pages, mostly reseting styles inherited fr
 }
 
 .item dl.visibility {
-  background: #eee;
+  background: var(--fa-bg-eeeeee);
 }
 
 /* mod: BOOKMARK */
@@ -324,11 +324,11 @@ blurbs on the manage collection items pages, mostly reseting styles inherited fr
 
 .bookmark .count a {
   border-bottom: none;
-  color: #069;
+  color: var(--fa-fg-006699);
 }
 
 .bookmark .count a:hover, .bookmark .count a:focus {
-  color: #111;
+  color: var(--fa-fg-111111);
 }
 
 .bookmark .datetime {
@@ -341,7 +341,7 @@ blurbs on the manage collection items pages, mostly reseting styles inherited fr
 }
 
 .bookmark .user {
-  border: 1px solid #ccc;
+  border: 1px solid var(--fa-bd-cccccc);
   margin-top: 0.643em;
   padding: 0.429em 0.75em;
   overflow: hidden;
@@ -349,7 +349,7 @@ blurbs on the manage collection items pages, mostly reseting styles inherited fr
 
 .bookmark .user .meta {
 	display: inline;
-	font-family: Georgia, serif;
+	font-family: 'Alegreya Sans', Georgia, serif;
 	font-size: 0.875em;
 	line-height: 2;
 }
@@ -413,7 +413,7 @@ blurbs on the manage collection items pages, mostly reseting styles inherited fr
 }
 
 .reading h4.viewed {
-  background: #ddd;
+  background: var(--fa-bg-dddddd);
   padding: 0.25em;
 }
 
@@ -431,7 +431,7 @@ blurbs on the manage collection items pages, mostly reseting styles inherited fr
 
 .prompt .blurb h6 {
   display: inline-block;
-  font-family: 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif;
+  font-family: 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif;
   font-size: 1em;
   margin: 0.643em 0 0;
 }

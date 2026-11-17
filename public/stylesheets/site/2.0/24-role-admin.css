@@ -7,17 +7,17 @@ This shows the archive when logged in as admin, and overrides with admin styles,
 }
 
 #footer {
-  background: #066;
+  background: var(--fa-bg-006666);
 }
 
 #header .admin {
-  background: #066;
-  border-top: 1px solid #fff;
+  background: var(--fa-bg-006666);
+  border-top: 1px solid var(--fa-bd-ffffff);
     box-shadow: none;
 }
 
 #header .admin a:hover, #header .admin a:focus {
-  color: #111;
+  color: var(--fa-fg-111111);
 }
 
 div.admin + h3.landmark {
@@ -25,7 +25,7 @@ div.admin + h3.landmark {
 }
 
 .admin .management a {
-  border-bottom: 3px solid #066;
+  border-bottom: 3px solid var(--fa-bd-006666);
 }
 
 .comment .ip, .comment .email {
@@ -36,15 +36,15 @@ div.admin + h3.landmark {
 /* TABLES AND LISTS */
 
 table, thead td {
-  background: #e0efe9;
+  background: var(--fa-bg-e0efe9);
 }
 
 #admin_users_table th a:visited {
-  color: #999;
+  color: var(--fa-fg-999999);
 }
 
 #admin_users_table th a:hover {
-  color: #066;
+  color: var(--fa-fg-006666);
 }
 
 /* END== */

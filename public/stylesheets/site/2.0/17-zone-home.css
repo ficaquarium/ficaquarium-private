@@ -42,15 +42,15 @@ user home, collections and challenges home, tag home, admin comms home
 }
 
 .skins .primary .icon {
-  background: url("/images/imageset.png") 0px -175px;
+  background: url("/images/icons/icon-skins.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .admin .primary .icon {
-  background: url("/images/imageset.png") 100px -75px;
+  background: url("/images/imageset.png?v=3") 100px -75px;
 }
 
 .tag .primary .icon, .tagset .primary .icon {
-  background: url("/images/imageset.png") 0px -275px;
+  background: url("/images/icons/icon-tag.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .wrangler .primary .icon {

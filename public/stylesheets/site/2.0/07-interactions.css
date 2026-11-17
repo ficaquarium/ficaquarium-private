@@ -28,11 +28,11 @@ but it's probably not complete.
 
 fieldset, form dl, fieldset dl dl, fieldset fieldset fieldset, fieldset fieldset dl dl, dd.hideme, form blockquote.userstuff {
   display: block;
-  background: #ddd;
-  border: 2px solid #f3efec;
+  background: var(--fa-bg-dddddd);
+  border: 2px solid var(--fa-bd-f3efec);
   margin: 0.643em;
   padding: 0.643em;
-    box-shadow: inset 1px 0 5px #999;
+    box-shadow: inset 1px 0 5px var(--fa-bd-999999);
 }
 
 fieldset dl, fieldset.actions, fieldset dl fieldset dl {
@@ -43,7 +43,7 @@ fieldset dl, fieldset.actions, fieldset dl fieldset dl {
 }
 
 fieldset fieldset, fieldset dl dl, form blockquote.userstuff {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   clear: right;
 }
 
@@ -70,11 +70,16 @@ label {
   margin-right: 0.375em;
 }
 
+input, textarea, select {
+  background: var(--fa-field-bg);
+  color: var(--fa-field-fg);
+}
+
 input, textarea {
-  font: 100% 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
+  font: 100% 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
   width: 100%;
-  border: 1px solid #bbb;
-    box-shadow: inset 0 1px 2px #ccc;
+  border: 1px solid var(--fa-bd-bbbbbb);
+    box-shadow: inset 0 1px 2px var(--fa-bd-cccccc);
 }
 
 textarea {
@@ -86,7 +91,31 @@ textarea.large {
 }
 
 input:focus, select:focus, textarea:focus {
-  background: #f3efec;
+  background: var(--fa-field-bg-focus);
+  color: var(--fa-field-fg);
+}
+
+/* Work Text plaintext field: subtle seascape behind the writing surface.
+   A solid wash is layered over the photo so typed text stays readable; in dark
+   mode the wash is near-opaque, leaving only a faint hint of the waves. */
+textarea#content {
+  background-color: var(--fa-field-bg);
+  background-image: linear-gradient(var(--fa-field-wash), var(--fa-field-wash)),
+                    url(/images/ficaquarium/seascape.webp);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: local;
+}
+
+textarea#content:focus {
+  background-color: var(--fa-field-bg-focus);
+  background-image: linear-gradient(var(--fa-field-wash-focus), var(--fa-field-wash-focus)),
+                    url(/images/ficaquarium/seascape.webp);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: local;
 }
 
 input[type="radio"] + label, input[type="checkbox"] + label {
@@ -132,7 +161,7 @@ form dt {
   min-width: 10.5em;
   width: 25%;
   padding: 0.25em 0.5625em 0 0;
-  border-bottom: 1px solid #f3efec;
+  border-bottom: 1px solid var(--fa-bd-f3efec);
 }
 
 form dd, form dd.any {
@@ -150,7 +179,7 @@ form dd + dd {
 }
 
 form dd.required {
-  color: #2a2a2a;
+  color: var(--fa-fg-2a2a2a);
 }
 
 form .footnote code {
@@ -195,20 +224,20 @@ We only use error messages for LiveValidation. Style spoofs the system error mes
 }
 
 .LV_invalid {
-  background: #efd1d1;
-  border: 1px solid #900;
-  color: #900;
+  background: var(--fa-bg-efd1d1);
+  border: 1px solid var(--fa-bd-990000);
+  color: var(--fa-fg-990000);
   padding: 0.25em 0.375em;
     box-shadow: 1px 1px 2px;
     border-radius: 0.25em;
 }
 
 .LV_invalid_field, input.LV_invalid_field:hover, input.LV_invalid_field:active, textarea.LV_invalid_field:hover, textarea.LV_invalid_field:active {
-  border: 1px solid #c00;
+  border: 1px solid var(--fa-bd-cc0000);
 }
 
 .LV_invalid:before {
-  border-color: #900 transparent;
+  border-color: var(--fa-bd-990000) transparent;
   border-style: solid;
   border-width: 0 0.643em 0.643em;
   content: "";
@@ -220,13 +249,13 @@ We only use error messages for LiveValidation. Style spoofs the system error mes
 /* WIDGET: AUTO COMPLETE */
 
 .autocomplete div.dropdown ul {
-  background: #fff;
-  border: 1px solid #eee;
+  background: var(--fa-bg-ffffff);
+  border: 1px solid var(--fa-bd-eeeeee);
   padding: 0.125em;
   line-height: 1.286;
-  color: #000;
+  color: var(--fa-fg-000000);
   display: block;
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--fa-bg-rgba255-09);
     box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.5);
 }
 
@@ -249,12 +278,12 @@ form li ul.autocomplete li.input {
 }
 
 .autocomplete .dropdown ul li:hover, .autocomplete .dropdown li.selected {
-  background: url("/images/skins/textures/tiles/red-ao3.png") top left #900;
-  color: #fff;
+  background:  var(--fa-bg-990000);
+  color: var(--fa-fg-ffffff);
 }
 
 .required .autocomplete, .autocomplete .notice {
-  color: #2a2a2a;
+  color: var(--fa-fg-2a2a2a);
 }
 
 .autocomplete .notice {
@@ -268,8 +297,8 @@ form li ul.autocomplete li.input {
 /* WIDGET: SORTABLE LIST (note: hope to merge with .sortable and .draggable etc) */
 
 .ui-sortable li {
-  background: #eee;
-  border: 2px solid #ddd;
+  background: var(--fa-bg-eeeeee);
+  border: 2px solid var(--fa-bd-dddddd);
   float: left;
   width: 100%;
   clear: both;
@@ -277,10 +306,10 @@ form li ul.autocomplete li.input {
 }
 
 .ui-sortable li:hover {
-  background: #ddd;
-  border: 2px solid #999;
+  background: var(--fa-bg-dddddd);
+  border: 2px solid var(--fa-bd-999999);
   cursor: move;
-    box-shadow: 1px 1px 3px #bbb;
+    box-shadow: 1px 1px 3px var(--fa-bd-bbbbbb);
 }
 
 .ui-sortable input {
@@ -299,7 +328,7 @@ form li ul.autocomplete li.input {
 
 .ui-draggable form {
   cursor: move;
-    box-shadow: 0 0 3px #555;
+    box-shadow: 0 0 3px var(--fa-bd-555555);
 }
 
 .ui-draggable a {
@@ -309,7 +338,7 @@ form li ul.autocomplete li.input {
 /* WIDGET: DATEPICKER, TIMEPICKER (todo, requires ARIA managed focus) */
 
 #ui-datepicker-div {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   display: none;
   overflow: hidden;
   padding: 0.643em;
@@ -336,19 +365,19 @@ form li ul.autocomplete li.input {
 }
 
 .ui-datepicker table {
-  background: #eee;
+  background: var(--fa-bg-eeeeee);
 }
 
 .ui-datepicker td {
-  border: 1px solid #aaa;
+  border: 1px solid var(--fa-bd-aaaaaa);
 }
 
 .ui-datepicker tr:hover {
-  background: #ddd;
+  background: var(--fa-bg-dddddd);
 }
 
 .ui-datepicker td:hover {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
 }
 
 .ui-datepicker td a {
@@ -397,8 +426,8 @@ http://craigsworks.com
 .qtip-content {
   position: relative;
   padding: 0.15em 0.25em;
-  background: #d1e1ef;
-  border: 1px solid #c2d2df;
+  background: var(--fa-bg-d1e1ef);
+  border: 1px solid var(--fa-bd-c2d2df);
   overflow: hidden;
     word-wrap: break-word;
 }
@@ -452,8 +481,8 @@ a.modal.help {
 }
 
 #modal {
-  background: #fff;
-  border: 10px solid #eee;
+  background: var(--fa-bg-ffffff);
+  border: 10px solid var(--fa-bd-eeeeee);
   margin: 3% 0;
   max-width: 800px;
   min-width: 200px;
@@ -466,7 +495,7 @@ a.modal.help {
 }
 
 #modal .content {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--fa-bd-cccccc);
   font-size: 0.875em;
   overflow: auto;
   padding: 1.5em;
@@ -504,7 +533,7 @@ a.modal.help {
 
 #modal.img a {
   border: 0;
-  color: #fff;
+  color: var(--fa-fg-ffffff);
 }
 
 #modal.img.tall {
@@ -544,7 +573,7 @@ a.modal.help {
 
 #modal.img .footer {
   background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  color: var(--fa-fg-ffffff);
   position: fixed;
   text-align: center;
     box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.2);
@@ -563,7 +592,7 @@ a.modal.help {
 /* MODE: DYNAMIC is in early dev and so currently sharing styles with toggled */
 
 div.dynamic {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   position: absolute;
   z-index: 500;
 }
@@ -577,10 +606,10 @@ form.verbose legend, .verbose form legend {
   height: auto;
   width: auto;
   font-size: 100%;
-  background: #fff;
-  border: 2px solid #ddd;
+  background: var(--fa-bg-ffffff);
+  border: 2px solid var(--fa-bd-dddddd);
   padding: 0.5em;
-    box-shadow: 1px 2px 3px #999;
+    box-shadow: 1px 2px 3px var(--fa-bd-999999);
     opacity: 1;
 }
 
@@ -598,7 +627,7 @@ form.simple span.actions {
 
 form.single fieldset {
   background: transparent;
-  border: 1px solid #ddd;
+  border: 1px solid var(--fa-bd-dddddd);
     box-shadow: none;
 }
 
@@ -659,8 +688,8 @@ form.single .autocomplete + input + span.submit input[type="submit"] {
 
 .toggled form, .dynamic form {
   padding: 0.5em;
-  border: 2px solid #ccc;
-  background: #fff;
+  border: 2px solid var(--fa-bd-cccccc);
+  background: var(--fa-bg-ffffff);
     box-shadow: 1px 2px 5px;
 }
 
@@ -680,7 +709,7 @@ form.single .autocomplete + input + span.submit input[type="submit"] {
 
 .post .required .warnings, dd.required {
   font-weight: normal;
-  color: #2a2a2a;
+  color: var(--fa-fg-2a2a2a);
 }
 
 .post .text textarea {

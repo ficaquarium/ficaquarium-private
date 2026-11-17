@@ -26,7 +26,7 @@ Arguably filter and search could be styled in interactions but I've put them her
 /* INTERACTION: SEARCH */
 
 form.search input[type="text"] {
-  border-top-color: #999;
+  border-top-color: var(--fa-bd-999999);
   padding: 0.15em 0.25em;
     border-radius: 1em;
 }
@@ -36,8 +36,8 @@ form.search input[type="text"] {
 }
 
 .search [role="tooltip"] {
-  background: #ddd;
-  border: 1px solid #fff;
+  background: var(--fa-bg-dddddd);
+  border: 1px solid var(--fa-bd-ffffff);
   padding: 0.15em;
   position: absolute;
   left: -999em;
@@ -118,7 +118,7 @@ form.filters {
 .filters .expander {
   background: url("/images/arrow-right.gif") left center no-repeat;
   border: none;
-  color: #2a2a2a;
+  color: var(--fa-fg-2a2a2a);
   height: 100%;
   min-height: 1.786em; /* default button height plus 0.25 vertical padding */
   outline: none;
@@ -147,7 +147,7 @@ form.filters {
 }
 
 .filters .group dt.bookmarker {
-  border-top: 1px solid #f3efec;
+  border-top: 1px solid var(--fa-bd-f3efec);
   margin-top: 0.643em;
   padding-top: 0.643em;
 }
@@ -191,15 +191,15 @@ https://browserstrangeness.github.io/css_hacks.html
 }
 
 .filters .indicator:before {
-  background: #eee;
-  color: #aaa;
+  background: var(--fa-bg-eeeeee);
+  color: var(--fa-fg-aaaaaa);
   display: inline-block;
   border: 1px solid;
   margin-right: 0.25em;
   text-align: center;
-    background-image: -moz-linear-gradient(top, #fff 2%, #ddd 95%, #bbb 100%);
-    background-image: -webkit-linear-gradient(top, #fff 2%, #ddd 95%, #bbb 100%);
-    background-image: linear-gradient(#fff 2%, #ddd 95%, #bbb 100%);
+    background-image: -moz-linear-gradient(top, var(--fa-bg-ffffff) 2%, var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
+    background-image: -webkit-linear-gradient(top, var(--fa-bg-ffffff) 2%, var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
+    background-image: linear-gradient(var(--fa-bg-ffffff) 2%, var(--fa-bg-dddddd) 95%, var(--fa-bg-bbbbbb) 100%);
 }
 
 .filters input:focus + .indicator + span {
@@ -207,7 +207,7 @@ https://browserstrangeness.github.io/css_hacks.html
 }
 
 .filters input:checked + .indicator:before {
-  border-color: #2a2a2a;
+  border-color: var(--fa-bd-2a2a2a);
 }
 
 .filters input:checked + .indicator + span {
@@ -221,11 +221,11 @@ https://browserstrangeness.github.io/css_hacks.html
 }
 
 .filters [type="checkbox"]:checked + .indicator:before {
-  background: #deffde;
-  color: #008000;
-    background-image: -moz-linear-gradient(top, #fff 2%, #d1f0d1 95%, #b3ccb3 100%);
-    background-image: -webkit-linear-gradient(top, #fff 2%, #d1f0d1 95%, #b3ccb3 100%);
-    background-image: linear-gradient(#fff 2%, #d1f0d1 95%, #b3ccb3 100%);
+  background: var(--fa-bg-deffde);
+  color: var(--fa-fg-008000);
+    background-image: -moz-linear-gradient(top, var(--fa-bg-ffffff) 2%, var(--fa-bg-d1f0d1) 95%, var(--fa-bg-b3ccb3) 100%);
+    background-image: -webkit-linear-gradient(top, var(--fa-bg-ffffff) 2%, var(--fa-bg-d1f0d1) 95%, var(--fa-bg-b3ccb3) 100%);
+    background-image: linear-gradient(var(--fa-bg-ffffff) 2%, var(--fa-bg-d1f0d1) 95%, var(--fa-bg-b3ccb3) 100%);
 }
 
 .filters [type="radio"] + .indicator:before {
@@ -237,13 +237,13 @@ https://browserstrangeness.github.io/css_hacks.html
 }
 
 .filters [type="radio"]:checked + .indicator:before {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
     background-image: -moz-radial-gradient(center, ellipse cover, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 11%, rgba(0, 0, 0, 0) 23%),
-                      -moz-linear-gradient(top, #bbb 0%, #ddd 5%, #fff 100%);
+                      -moz-linear-gradient(top, var(--fa-bg-bbbbbb) 0%, var(--fa-bg-dddddd) 5%, var(--fa-bg-ffffff) 100%);
     background-image: -webkit-radial-gradient(center, ellipse cover, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 11%, rgba(0, 0, 0, 0) 23%),
-                      -webkit-linear-gradient(top, #bbb 0%, #ddd 5%, #fff 100%);
+                      -webkit-linear-gradient(top, var(--fa-bg-bbbbbb) 0%, var(--fa-bg-dddddd) 5%, var(--fa-bg-ffffff) 100%);
     background-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 11%, rgba(0, 0, 0, 0) 23%),
-                      linear-gradient(to bottom, #bbb 0%, #ddd 5%, #fff 100%);
+                      linear-gradient(to bottom, var(--fa-bg-bbbbbb) 0%, var(--fa-bg-dddddd) 5%, var(--fa-bg-ffffff) 100%);
 }
 
 .filters .exclude [type="checkbox"] + .indicator:before {
@@ -251,11 +251,11 @@ https://browserstrangeness.github.io/css_hacks.html
 }
 
 .filters .exclude [type="checkbox"]:checked + .indicator:before {
-  background: #fedede;
-  color: #f00;
-    background-image: -moz-linear-gradient(top, #fff 2%, #efd1d1 95%, #d8bebe 100%);
-    background-image: -webkit-linear-gradient(top, #fff 2%, #efd1d1 95%, #d8bebe 100%);
-    background-image: linear-gradient(#fff 2%, #efd1d1 95%, #d8bebe 100%);
+  background: var(--fa-bg-fedede);
+  color: var(--fa-fg-ff0000);
+    background-image: -moz-linear-gradient(top, var(--fa-bg-ffffff) 2%, var(--fa-bg-efd1d1) 95%, var(--fa-bg-d8bebe) 100%);
+    background-image: -webkit-linear-gradient(top, var(--fa-bg-ffffff) 2%, var(--fa-bg-efd1d1) 95%, var(--fa-bg-d8bebe) 100%);
+    background-image: linear-gradient(var(--fa-bg-ffffff) 2%, var(--fa-bg-efd1d1) 95%, var(--fa-bg-d8bebe) 100%);
 }
 
 /* END== */

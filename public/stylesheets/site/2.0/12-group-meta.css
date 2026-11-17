@@ -3,7 +3,7 @@ https://otwcode.github.io/docs/patterns/meta.html
 */
 
 dl.meta {
-  border: 1px solid #ccc;
+  border: 1px solid var(--fa-bd-cccccc);
   clear: right;
   padding: 1.286em 0.75em;
   position: relative;
@@ -70,7 +70,7 @@ dl.meta:has(.wrapper) {
 dl.meta .wrapper {
   float: left;
   width: 100%;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--fa-bd-cccccc);
   padding-block: 1.286em;
 }
 

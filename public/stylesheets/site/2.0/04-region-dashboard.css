@@ -13,7 +13,7 @@ https://otwcode.github.io/docs/patterns/regions.html#dashboard-region
 }
 
 #dashboard a, #dashboard span {
-  color: #111;
+  color: var(--fa-fg-111111);
   display: block;
   white-space: normal;
   height: auto;
@@ -28,8 +28,8 @@ https://otwcode.github.io/docs/patterns/regions.html#dashboard-region
 }
 
 #dashboard a:hover {
-  background: #ddd;
-  color: #900;
+  background: var(--fa-bg-dddddd);
+  color: var(--fa-fg-990000);
 }
 
 #dashboard ul {
@@ -37,12 +37,12 @@ https://otwcode.github.io/docs/patterns/regions.html#dashboard-region
   display: block;
   padding: 1.286em 0;
   text-align: right;
-  border-top: 2px solid #ddd;
+  border-top: 2px solid var(--fa-bd-dddddd);
   position: relative;
 }
 
 #dashboard .current {
-  background: #ccc;
+  background: var(--fa-bg-cccccc);
 }
 
 #dashboard .secondary {
@@ -51,8 +51,8 @@ https://otwcode.github.io/docs/patterns/regions.html#dashboard-region
 
 #dashboard.own {
   background: transparent;
-  border-top: 15px solid #900;
-  border-bottom: 15px solid #900;
+  border-top: 15px solid var(--fa-bd-990000);
+  border-bottom: 15px solid var(--fa-bd-990000);
     opacity: 1.0;
     border-radius: 0.25em;
 }

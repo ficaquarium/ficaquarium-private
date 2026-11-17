@@ -1,7 +1,7 @@
 /* MEDIA: only screen and (max-width: 42em), handheld ENDMEDIA */
 
 #outer {
-  background: #fff;
+  background: var(--fa-bg-ffffff);
   font-size: 0.875em;
   position: relative;
 }
@@ -48,23 +48,23 @@ body .narrow-shown {
 
 #header .dropdown a:focus, #header .dropdown .menu a:focus {
   background: transparent;
-  color: #111;
+  color: var(--fa-fg-111111);
 }
 
 #header .open a:focus {
-  background: #ddd;
+  background: var(--fa-bg-dddddd);
 }
 
 #header .primary .dropdown a:focus {
-  color: #fff;
+  color: var(--fa-fg-ffffff);
 }
 
 #header .primary .open a:focus {
-  color: #111;
+  color: var(--fa-fg-111111);
 }
 
 #header .user .open a:focus {
-  color: #900;
+  color: var(--fa-fg-990000);
 }
 
 #header h2.collections {
@@ -172,11 +172,11 @@ body .narrow-shown {
 }
 
 .comment .icon .anonymous {
-  background: url(/images/imageset.png) no-repeat -75px -395px;
+  background: url("/images/icons/icon-mystery.svg?v=1") no-repeat 0 0 / contain;
 }
 
 .comment .icon .visitor {
-  background: url(/images/imageset.png) no-repeat -130px -395px;
+  background: url(/images/imageset.png?v=3) no-repeat -130px -395px;
 }
 
 .comment h4.byline {
@@ -219,7 +219,7 @@ form.filters dl {
 /* Filters with JavaScript */
 
 .javascript {
-  background: #ddd;
+  background: var(--fa-bg-dddddd);
 }
 
 .javascript form.filters {

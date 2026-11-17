@@ -30,19 +30,19 @@ https://otwcode.github.io/docs/patterns/regions.html#main-region
 }
 
 #main.errors {
-  background: url("/images/ao3_logos/sadface.png") top right no-repeat;
+  background: url("/images/ficaquarium/logo.svg") top right / 84px auto no-repeat;
 }
 
 #main.error-502 {
-  background: url("/images/ao3_logos/ao3-502.png") top right no-repeat;
+  background: url("/images/ficaquarium/logo.svg") top right / 84px auto no-repeat;
 }
 
 #main.error-503-maintenance {
-  background: url("/images/ao3_logos/logo-ruby.png") top right no-repeat;
+  background: url("/images/ficaquarium/logo.svg") top right / 84px auto no-repeat;
 }
 
 #main.session {
-  background: url("/images/logo.png") 0.5em 3em no-repeat;
+  background: url("/images/ficaquarium/logo.svg") 0.5em 3em / 84px auto no-repeat;
 }
 
 #main.authentication {
