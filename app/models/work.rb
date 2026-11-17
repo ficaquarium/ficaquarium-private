@@ -845,6 +845,15 @@ class Work < ApplicationRecord
     if self.will_save_change_to_attribute?(:complete)
       Work.where(id: id).update_all(["complete = ?", complete])
     end
+    # work cannot be both finished + abandoned
+    if complete && abandoned
+      self.abandoned = false
+      Work.where(id: id).update_all(abandoned: false)
+    end
+  end
+
+  def abandoned_wip?
+    abandoned? && !complete?
   end
 
   # Returns true if a work is not yet complete
@@ -1094,7 +1103,7 @@ class Work < ApplicationRecord
   scope :with_columns_for_blurb, lambda {
     select(:id, :created_at, :updated_at, :expected_number_of_chapters,
            :posted, :language_id, :restricted, :title, :summary, :word_count,
-           :hidden_by_admin, :revised_at, :complete, :in_anon_collection,
+           :hidden_by_admin, :revised_at, :complete, :abandoned, :in_anon_collection,
            :in_unrevealed_collection, :summary_sanitizer_version)
   }
 

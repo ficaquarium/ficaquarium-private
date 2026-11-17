@@ -1045,6 +1045,7 @@ en:
       section_chapter_end_notes: Chapter End Notes
       see_chapter_end_notes_html: See the end of the chapter for %{chapter_end_notes_link}
     download_preface:
+      abandoned: 'Abandoned: %{date}'
       byline_html: by %{byline_names_link}
       chapters: 'Chapters: %{chapter_total_display}'
       collections: 'Collections:'
@@ -1714,6 +1715,9 @@ en:
           alt: T
           definition: Teen And Up Audiences
       status:
+        abandoned:
+          alt: cross
+          definition: The author has abandoned this work and doesn't plan to finish it.
         alt: Fourth Square
         complete:
           alt: ticky
@@ -3743,6 +3747,9 @@ en:
     skin:
       select: Select work skin
     standard_form:
+      abandoned:
+        footnote: Use this if you don't plan to post any more chapters. Readers will see the work as abandoned instead of in progress. It switches off by itself if you finish the work later.
+        label: This work is abandoned
       collectibles_add_to_collection_help_title: Adding To Collections
       download_permissions:
         disable_all: No one can download this work

@@ -22,7 +22,11 @@ module WorksHelper
     list.concat([[ts("Hits:"), "hits", number_with_delimiter(work.hits)]])
 
     if work.chaptered? && work.revised_at
-      prefix = work.is_wip ? ts('Updated:') : ts('Completed:')
+      prefix = if work.abandoned_wip?
+                 t("works_helper.work_meta.abandoned")
+               else
+                 work.is_wip ? ts('Updated:') : ts('Completed:')
+               end
       latest_date = (work.preview_mode && work.backdate) ? published_date : date_in_user_time_zone(work.revised_at).to_date
       list.insert(1, [prefix, 'status', localize(latest_date)])
     end

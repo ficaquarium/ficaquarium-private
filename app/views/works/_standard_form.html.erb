@@ -220,6 +220,11 @@
               <dd><%= f.text_field :wip_length, class: "number" %></dd>
               <dt><%= c.label :title, ts("Chapter Title:") %></dt>
               <dd><%= c.text_field :title, value: @chapter.title %></dd>
+              <dt class="abandoned"><%= f.check_box :abandoned %></dt>
+              <dd class="abandoned">
+                <%= f.label :abandoned, t(".abandoned.label") %>
+                <p class="footnote"><%= t(".abandoned.footnote") %></p>
+              </dd>
             </dl>
           </fieldset>
         </dd>
