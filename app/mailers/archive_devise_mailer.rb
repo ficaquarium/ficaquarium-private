@@ -2,11 +2,13 @@
 
 # Class for customizing the reset_password_instructions email.
 class ArchiveDeviseMailer < Devise::Mailer
+  include InlineLogo
+
   layout "mailer"
   helper :mailer
   helper :application
 
-  default from: "Archive of Our Own <#{ArchiveConfig.RETURN_ADDRESS}>"
+  default from: "FicAquarium <#{ArchiveConfig.RETURN_ADDRESS}>"
 
   def reset_password_instructions(record, token, options = {})
     @user = record

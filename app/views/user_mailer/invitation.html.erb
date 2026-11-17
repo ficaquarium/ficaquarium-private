@@ -8,7 +8,7 @@
   </p>
 
   <p>
-    <%= t(".html.about", otw_link: style_link(t(".html.otw_link_text"), "https://www.transformativeworks.org")).html_safe %>
+    <%= t(".html.about") %>
   </p>
 
   <p>
@@ -20,10 +20,6 @@
   </p>
 
   <p>
-    <%= t(".html.activation_support", support_link: style_link(t(".html.support_link_text"), new_feedback_report_url)).html_safe %>
-  </p>
-
-  <p>
-    <%= t(".html.faq", faq_link: style_link(t(".html.faq_link_text"), archive_faqs_url)).html_safe %>
+    <%= t(".html.activation_support", support_link: style_link(t(".html.support_link_text"), new_abuse_report_url)).html_safe %>
   </p>
 <% end %>

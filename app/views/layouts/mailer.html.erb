@@ -18,9 +18,6 @@
         <tr>
           <td align="right" valign="top">
 
-<!-- !logo top half -->
-            <img src="<%= root_url %>images/mailer/mailer-logo-top.gif" height="22" width="96" style="display:block; border:none" alt="">
-<!-- /logo top half -->
 
           </td>
         </tr>
@@ -28,11 +25,12 @@
           <td align="left" valign="top">
             <table width="100%" border="0" cellspacing="0" cellpadding="0">
               <tr>
-                <td width="354" align="center" valign="middle" bgcolor="#990000">
-                  <div style="font-family:Georgia, 'Times New Roman', Times, serif; font-size:28px; line-height:1em; color:#ffffff; font-weight:bold;">
+                <td width="354" align="center" valign="middle" bgcolor="#07172f">
+                  <div style="font-family:'Alegreya Sans', Verdana, Geneva, sans-serif; font-size:28px; line-height:1em; color:#ffffff; font-weight:bold;">
 
 <!-- !banner -->
-                    <a href="<%= root_url %>" style="color:#ffffff; text-decoration:none"><span style="color:#ffffff; text-decoration:none">Archive of Our Own</span></a>
+                    <% logo = attachments[InlineLogo::LOGO_FILENAME] if defined?(InlineLogo) %>
+                    <a href="<%= root_url %>" style="color:#ffffff; text-decoration:none"><% if logo %><img src="<%= logo.url %>" height="42" width="71" style="vertical-align:middle; border:none" alt=""> <% end %><span style="color:#ffffff; text-decoration:none; vertical-align:middle">FicAquarium</span></a>
 <!-- /banner -->
 
 
@@ -40,9 +38,6 @@
                 </td>
                 <td align="left" valign="top">
 
-<!-- !logo bottom half -->
-                  <img src="<%= root_url %>images/mailer/mailer-logo-bottom.gif" height="42" width="354" style="display:block; border:none" alt="">
-<!-- /logo bottom half -->
 
                 </td>
               </tr>
@@ -53,11 +48,8 @@
           <td align="left" valign="top">
             <table width="100%" border="0" cellspacing="0" cellpadding="0">
               <tr>
-                <td width="8" align="left" valign="top" bgcolor="#dddddd"5>
+                <td width="8" align="left" valign="top" bgcolor="#dddddd">
 
-<!-- !banner corner -->
-                  <img src="<%= root_url %>images/mailer/mailer-banner-corner.gif" height="6" width="8" style="display:block; border:none" alt="">
-<!-- /banner corner -->
 
 
                 </td>
@@ -71,7 +63,7 @@
 
                           <tr>
                             <td align="left" valign="top">
-                              <div style="font-family:Lucida Grande, Verdana, Geneva, sans-serif; font-size:1em; line-height:1.5em; color:#000000">
+                              <div style="font-family:'Alegreya Sans', Verdana, Geneva, sans-serif; font-size:1em; line-height:1.5em; color:#000000">
 
 <!-- !message_body-->
                                 <% if content_for?(:message) %>
@@ -88,8 +80,8 @@
                     </tr>
                     
                     <tr>
-                      <td align="left" valign="top" style="padding:15px 25px 25px;" bgcolor="#990000">
-                        <div style="font-family:Lucida Grande, Verdana, Geneva, sans-serif; font-size:.7em; line-height:1.25em; color:#ffffff">
+                      <td align="left" valign="top" style="padding:15px 25px 25px;" bgcolor="#07172f">
+                        <div style="font-family:'Alegreya Sans', Verdana, Geneva, sans-serif; font-size:.7em; line-height:1.25em; color:#ffffff">
 
 <!-- !footer -->
                           <% if content_for?(:footer_note) %>
@@ -99,10 +91,9 @@
                           <% if @pac_footer %>
                             <p><%= t("mailer.general.footer.why_policy_abuse.html", contact_policy_abuse_link: style_footer_link(t("mailer.general.footer.why_policy_abuse.contact_policy_abuse"), new_abuse_report_url)) %></p>
                           <% else %>
-                            <p><%= t("mailer.general.footer.why_support.html", contact_support_link: style_footer_link(t("mailer.general.footer.why_support.contact_support"), new_feedback_report_url)) %></p>
+                            <p><%= t("mailer.general.footer.why_support.html", contact_support_link: style_footer_link(t("mailer.general.footer.why_support.contact_support"), new_abuse_report_url)) %></p>
                           <% end %>
 
-                          <p><%= t("mailer.general.footer.about.html", your_donations_link: style_footer_link(t("mailer.general.footer.about.your_donations"), donate_url)) %></p>
 
                           <% if content_for?(:sent_at) %>
                             <p><%= t("mailer.general.footer.sent_at", sent_at: yield(:sent_at).strip) %></p>

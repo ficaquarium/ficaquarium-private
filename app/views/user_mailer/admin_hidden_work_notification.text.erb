@@ -14,7 +14,7 @@
 
 <%= t(".check_email", count: @works.size) %>
 
-<%= t(".tos_violation.text", count: @works.size, tos_url: tos_url, content_policy_url: content_url, tos_faq_url: tos_faq_url(anchor: "policy_procedures_faq")) %>
+<%= t(".tos_violation.text", count: @works.size, tos_url: tos_url, content_policy_url: content_url) %>
 
 <%= t(".help.text", count: @works.size, contact_abuse_url: new_abuse_report_url) %>
 <% end %>

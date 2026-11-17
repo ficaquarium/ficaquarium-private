@@ -1,7 +1,9 @@
 class ApplicationMailer < ActionMailer::Base
+  include InlineLogo
+
   self.delivery_job = ApplicationMailerJob
 
   layout "mailer"
   helper :mailer
-  default from: "Archive of Our Own " + "<#{ArchiveConfig.RETURN_ADDRESS}>"
+  default from: "FicAquarium " + "<#{ArchiveConfig.RETURN_ADDRESS}>"
 end

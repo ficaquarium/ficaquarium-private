@@ -1,11 +1,11 @@
 module MailerHelper
 
   def style_bold(text)
-    ("<b style=\"color:#990000\">" + "#{text}".html_safe + "</b>").html_safe
+    ("<b style=\"color:#0083a0\">" + "#{text}".html_safe + "</b>").html_safe
   end
 
   def style_link(body, url, html_options = {})
-    html_options[:style] = "color:#990000"
+    html_options[:style] = "color:#0083a0"
     link_to(body.html_safe, url, html_options)
   end
 
@@ -15,13 +15,13 @@ module MailerHelper
 
   # For work, chapter, and series links
   def style_creation_link(title, url, html_options = {})
-    html_options[:style] = "color:#990000"
+    html_options[:style] = "color:#0083a0"
     ("<i><b>" + link_to(title.html_safe, url, html_options) + "</b></i>").html_safe
   end
 
   # For work, chapter, and series titles
   def style_creation_title(title)
-    ("<i><b style=\"color:#990000\">" + title.html_safe + "</b></i>").html_safe
+    ("<i><b style=\"color:#0083a0\">" + title.html_safe + "</b></i>").html_safe
   end
 
   def style_footer_link(body, url, html_options = {})
@@ -30,7 +30,7 @@ module MailerHelper
   end
 
   def style_email(email, name = nil, html_options = {})
-    html_options[:style] = "color:#990000"
+    html_options[:style] = "color:#0083a0"
     mail_to(email, name.nil? ? nil : name.html_safe, html_options)
   end
 
@@ -48,7 +48,7 @@ module MailerHelper
   end
 
   def support_link(text)
-    style_link(text, root_url + "support")
+    style_link(text, root_url + "abuse_reports/new")
   end
 
   def abuse_link(text)
@@ -60,7 +60,7 @@ module MailerHelper
   end
 
   def opendoors_link(text)
-    style_link(text, "https://opendoors.transformativeworks.org/contact-open-doors/")
+    style_link(text, root_url + "abuse_reports/new")
   end
 
   def styled_divider

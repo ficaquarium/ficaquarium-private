@@ -19,8 +19,4 @@
 
 <%= t(".do_not_want.#{@status}.text",
       collection_items_url: user_collection_items_url(@user, status: "approved")) %>
-
-<%= t(".more_info.text",
-      faq_url: archive_faq_url("collections",
-                               anchor: :collectionoptions)) %>
 <% end %>

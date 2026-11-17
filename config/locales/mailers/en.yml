@@ -4,7 +4,7 @@ en:
     mailer:
       password_change:
         changed: The password for your %{app_name} admin account was changed on %{date}.
-        did_not_make_change: If you did not make this change, someone else may have access to your %{app_name} admin account or your OTW email. Please let AD&T and VolCom know immediately so they can take steps to secure your accounts.
+        did_not_make_change: If you did not make this change, someone else may have access to your %{app_name} admin account or your FicAquarium email. Please let AD&T and VolCom know immediately so they can take steps to secure your accounts.
         made_change:
           html: If you made this change, you can %{login_link} or %{reset_password_link} if you've forgotten it.
           login: log in with your new password
@@ -25,7 +25,7 @@ en:
         unrequested: If you did not request this password reset, you may ignore this email and your previous password will continue to work.
   admin_mailer:
     set_password_notification:
-      created: Your AO3 admin account has been created.
+      created: Your FicAquarium admin account has been created.
       expiration:
         one: 'The link to set your password is good for %{count} day. If it no longer works, you can request a password reset and use the link that will be emailed to you instead: %{request_reset_url}.'
         other: 'The link to set your password is good for %{count} days. If it no longer works, you can request a password reset and use the link that will be emailed to you instead: %{request_reset_url}.'
@@ -36,7 +36,7 @@ en:
       finish_html: Please %{set_password_link} so you can log in.
       request_reset: request a password reset
       set_password: follow this link to set your password
-      subject: "[%{app_name}] Your AO3 admin account"
+      subject: "[%{app_name}] Your FicAquarium admin account"
       url: Admin login URL
       username: Admin username
     totp_2fa_backup_codes:
@@ -289,10 +289,6 @@ en:
           one: "%{count} word"
           other: "%{count} words"
       footer:
-        about:
-          html: The Archive of Our Own is a fan-run and fan-supported archive that relies on %{your_donations_link}.
-          text: 'The Archive of Our Own is a fan-run and fan-supported archive that relies on your donations: %{your_donations_url}.'
-          your_donations: your donations
         sent_at: Sent at %{sent_at}.
         why_policy_abuse:
           contact_policy_abuse: contact Policy & Abuse
@@ -309,15 +305,15 @@ en:
         informal:
           addressed_html: Hi, %{name}!
           unaddressed: Hi!
-        introductory: Hello from the Archive of Our Own!
+        introductory: Hello from FicAquarium!
         tag_wrangler_supervisors: Tag Wrangler Supervisors
       metadata_label_indicator: ": "
       signature:
-        abuse_team: The AO3 Policy & Abuse team
-        app_short_name: AO3
+        abuse_team: The FicAquarium Policy & Abuse team
+        app_short_name: FicAquarium
         open_doors: The Open Doors team
-        parent_org: Organization for Transformative Works
-        support: The AO3 Support team
+        parent_org: FicAquarium
+        support: The FicAquarium Support team
   roles:
     anonymous_creator: Anonymous Creator
     commenter_name:
@@ -349,15 +345,14 @@ en:
       contact_abuse: contact the Policy & Abuse committee
       content_policy: Content Policy
       deleted:
-        html: Your work %{title} was deleted by an %{app_name} administrator. A copy of your work is attached to this email.
-        text: Your work "%{title}" was deleted by an %{app_name} administrator. A copy of your work is attached to this email.
+        html: Your work %{title} was deleted by a %{app_name} administrator. A copy of your work is attached to this email.
+        text: Your work "%{title}" was deleted by a %{app_name} administrator. A copy of your work is attached to this email.
       may_not_repost: you may not repost the work without taking action to correct the violation
       subject: "[%{app_name}] Your work has been deleted by an administrator"
       tos: "%{app_name} Terms of Service"
-      tos_faq: Terms of Service FAQ
       tos_violation:
-        html: If your work was deleted due to being in violation of the %{tos_link} (including the %{content_policy_link}), %{may_not_repost_bold}. For more information, please refer to the %{tos_faq_link}.
-        text: 'If your work was deleted due to being in violation of the %{app_name} Terms of Service (%{tos_url}), including the Content Policy (%{content_policy_url}), you may not repost the work without taking action to correct the violation. For more information, please refer to the Terms of Service FAQ: %{tos_faq_url}.'
+        html: If your work was deleted due to being in violation of the %{tos_link} (including the %{content_policy_link}), %{may_not_repost_bold}.
+        text: 'If your work was deleted due to being in violation of the %{app_name} Terms of Service (%{tos_url}), including the Content Policy (%{content_policy_url}), you may not repost the work without taking action to correct the violation.'
     admin_hidden_work_notification:
       access:
         one: While your work is hidden, you will still be able to access it through the link provided above, but it won't be available to other users or listed on your works page.
@@ -383,21 +378,20 @@ en:
       subject:
         one: "[%{app_name}] Your work has been hidden by the Policy & Abuse committee"
         other: "[%{app_name}] Your works have been hidden by the Policy & Abuse committee"
-      tos: AO3 Terms of Service
-      tos_faq: Terms of Service FAQ
+      tos: FicAquarium Terms of Service
       tos_violation:
         html:
-          one: If your work was hidden due to being in violation of the %{tos_link} (including the %{content_policy_link}), you will be required to take action to correct the violation. Failure to bring your work into compliance with the Terms of Service may result in your work being deleted from AO3. For more information, please refer to the %{tos_faq_link}.
-          other: If your works were hidden due to being in violation of the %{tos_link} (including the %{content_policy_link}), you will be required to take action to correct the violations. Failure to bring your works into compliance with the Terms of Service may result in your works being deleted from AO3. For more information, please refer to the %{tos_faq_link}.
+          one: If your work was hidden due to being in violation of the %{tos_link} (including the %{content_policy_link}), you will be required to take action to correct the violation. Failure to bring your work into compliance with the Terms of Service may result in your work being deleted from FicAquarium.
+          other: If your works were hidden due to being in violation of the %{tos_link} (including the %{content_policy_link}), you will be required to take action to correct the violations. Failure to bring your works into compliance with the Terms of Service may result in your works being deleted from FicAquarium.
         text:
-          one: 'If your work was hidden due to being in violation of the AO3 Terms of Service (%{tos_url}), including the Content Policy (%{content_policy_url}), you will be required to take action to correct the violation. Failure to bring your work into compliance with the Terms of Service may result in your work being deleted from AO3. For more information, please refer to the Terms of Service FAQ: %{tos_faq_url}.'
-          other: 'If your works were hidden due to being in violation of the AO3 Terms of Service (%{tos_url}), including the Content Policy (%{content_policy_url}), you will be required to take action to correct the violations. Failure to bring your works into compliance with the Terms of Service may result in your works being deleted from AO3. For more information, please refer to the Terms of Service FAQ: %{tos_faq_url}.'
+          one: 'If your work was hidden due to being in violation of the FicAquarium Terms of Service (%{tos_url}), including the Content Policy (%{content_policy_url}), you will be required to take action to correct the violation. Failure to bring your work into compliance with the Terms of Service may result in your work being deleted from FicAquarium.'
+          other: 'If your works were hidden due to being in violation of the FicAquarium Terms of Service (%{tos_url}), including the Content Policy (%{content_policy_url}), you will be required to take action to correct the violations. Failure to bring your works into compliance with the Terms of Service may result in your works being deleted from FicAquarium.'
       work_info: '- "%{title}" (%{work_url})'
     admin_spam_work_notification:
       contact_abuse: contact our Policy & Abuse Team
       flagged_as_spam:
-        html: Your work %{work_link} has been flagged by our automated system as spam and hidden until it can be reviewed by our Policy & Abuse team. While the work is hidden it can only be accessed by you and AO3 site admins.
-        text: Your work "%{work_title}" (%{work_url}) has been flagged by our automated system as spam and hidden until it can be reviewed by our Abuse team. While the work is hidden it can only be accessed by you and AO3 site admins.
+        html: Your work %{work_link} has been flagged by our automated system as spam and hidden until it can be reviewed by our Policy & Abuse team. While the work is hidden it can only be accessed by you and the FicAquarium site admins.
+        text: Your work "%{work_title}" (%{work_url}) has been flagged by our automated system as spam and hidden until it can be reviewed by our Abuse team. While the work is hidden it can only be accessed by you and the FicAquarium site admins.
       future: If we determine that your work is not spam, we'll unhide it. Other users will then be able to access and leave feedback on it as usual. Please note that we do not screen works for other kinds of violations at this time. If your work is reported to us for a different reason in the future, that will be investigated separately.
       questions:
         html: If you have any questions, please %{contact_abuse_link}.
@@ -427,10 +421,6 @@ en:
         unrevealed:
           html: If you do not want your work to be unrevealed, please visit your %{collection_items_link} to remove it from this collection.
           text: 'If you do not want your work to be unrevealed, please visit your Approved Collection Items page to remove it from this collection: %{collection_items_url}'
-      faq_link_text: Collections FAQ
-      more_info:
-        html: For more information, visit our %{faq_link}.
-        text: 'For more information, visit our Collections FAQ: %{faq_url}'
       subject:
         anonymous: "[%{app_name}] Your work was made anonymous"
         anonymous_unrevealed: "[%{app_name}] Your work was made anonymous and unrevealed"
@@ -530,8 +520,8 @@ en:
     challenge_assignment_notification:
       any: Any
       assignment:
-        html: You have been assigned the following request in the %{link} challenge at the Archive of Our Own!
-        text: You have been assigned the following request in the "%{collection_title}" challenge (%{collection_url}) at the Archive of Our Own!
+        html: You have been assigned the following request in the %{link} challenge at FicAquarium!
+        text: You have been assigned the following request in the "%{collection_title}" challenge (%{collection_url}) at FicAquarium!
       description: Description
       due: This assignment is due at
       footer:
@@ -579,46 +569,40 @@ en:
         html: If you did not make this change, someone else may have access to your %{app_name} account. Please %{reset_password_link} or %{contact_policy_abuse_link}.
         text: 'If you did not make this change, someone else may have access to your %{app_name} account. Please reset your password now (%{reset_password_url}) or contact Policy & Abuse: %{contact_policy_abuse_url}.'
       effects:
-        html: You can %{refer_faq_link} to learn how changing your username will affect your account. If you experience technical issues, such as seeing your old username on your works or bookmarks after a week, please %{contact_support_link}.
-        text: 'You can refer to our FAQ to learn how changing your username will affect your account: %{refer_faq_url}. If you experience technical issues, such as seeing your old username on your works or bookmarks after a week, please contact Support: %{contact_support_url}.'
-      refer_faq: refer to our FAQ
+        html: If you experience technical issues, such as seeing your old username on your works or bookmarks after a week, please %{contact_support_link}.
+        text: 'If you experience technical issues, such as seeing your old username on your works or bookmarks after a week, please contact Support: %{contact_support_url}.'
       reset_password: reset your password now
       subject: "[%{app_name}] Your username has been changed"
     claim_notification:
       access:
-        contact_support: contact AO3 Support
+        contact_support: contact FicAquarium Support
         html: Depending on the archive, your works may have been imported as restricted to registered users only (to keep them out of Google searches). If this is the case, the works will only be accessible by logged-in users unless you choose to make them fully visible. For help unlocking, orphaning, or deleting your works, please %{contact_support_link}.
-        text: Depending on the archive, your works may have been imported as restricted to registered users only (to keep them out of Google searches). If this is the case, the works will only be accessible by logged-in users unless you choose to make them fully visible. For help unlocking, orphaning, or deleting your works, please contact AO3 Support at %{support_url}.
-      email_tips: If you're contacting us, please add email addresses from @transformativeworks.org to your list of safe contacts and check your spam folders for our reply.
+        text: Depending on the archive, your works may have been imported as restricted to registered users only (to keep them out of Google searches). If this is the case, the works will only be accessible by logged-in users unless you choose to make them fully visible. For help unlocking, orphaning, or deleting your works, please contact FicAquarium Support at %{support_url}.
+      email_tips: If you're contacting us, please add our email address to your list of safe contacts and check your spam folders for our reply.
       introduction:
-        ao3_name: Archive of Our Own
-        html: You're receiving this email because you had works in a fanworks archive that has been imported by %{open_doors_name_link} into the %{app_link} (AO3). Because this email address is connected to one registered on the imported archive, the associated fanworks (listed below) have been automatically added to your AO3 account.
-        open_doors_name: Open Doors
-        text: You're receiving this email because you had works in a fanworks archive that has been imported by Open Doors (%{open_doors_url}) into the Archive of Our Own (AO3 - %{app_url}). Because this email address is connected to one registered on the imported archive, the associated fanworks (listed below) have been automatically added to your AO3 account.
+        ao3_name: FicAquarium
+        html: You're receiving this email because you had works in a fanworks archive that has been imported into the %{app_link} (FicAquarium). Because this email address is connected to one registered on the imported archive, the associated fanworks (listed below) have been automatically added to your FicAquarium account.
+        text: You're receiving this email because you had works in a fanworks archive that has been imported into FicAquarium (FicAquarium - %{app_url}). Because this email address is connected to one registered on the imported archive, the associated fanworks (listed below) have been automatically added to your FicAquarium account.
       mistake:
-        contact_open_doors: contact Open Doors
+        contact_open_doors: contact FicAquarium Support
         html: If this is a mistake and these are not your works, please don't delete them! Please just %{contact_open_doors_link} and we will sort it out.
-        text: If this is a mistake and these are not your works, please don't delete them! Please just contact Open Doors (%{open_doors_url}) and we will sort it out.
+        text: If this is a mistake and these are not your works, please don't delete them! Please just contact FicAquarium Support (%{support_url}) and we will sort it out.
       more_info:
-        ao3_news: AO3 News
-        contact_support: contact AO3 Support
-        faq_page: FAQ page
-        html: You can read announcements about recent archive moves at %{ao3_news_link}, and find additional information on Open Doors' %{faq_page_link} or %{tutorial_page_link}. For any questions not answered in the FAQ, tutorials, or this email, please %{contact_support_link}.
-        text: You can read announcements about recent archive moves at AO3 News (%{news_url}), and find additional information on Open Doors' FAQ page (%{open_doors_faq_url}) or tutorials page (%{open_doors_tutorial_url}). For any questions not answered in the FAQ, tutorials, or this email, please contact Support at %{support_url}.
-        tutorial_page: tutorial page
+        contact_support: contact FicAquarium Support
+        html: For any questions not answered in this email, please %{contact_support_link}.
+        text: For any questions not answered in this email, please contact Support at %{support_url}.
       other_works:
-        contact_open_doors: contact Open Doors
+        contact_open_doors: contact FicAquarium Support
         html: If you had other works on the imported archive under an email address you can no longer access, please %{contact_open_doors_link} with any information that can help verify your identity.
-        text: If you had other works on the imported archive under an email address you can no longer access, please contact Open Doors with any information that can help verify your identity.
+        text: If you had other works on the imported archive under an email address you can no longer access, please contact FicAquarium Support with any information that can help verify your identity.
       questions:
-        contact_support: contact AO3 Support
+        contact_support: contact FicAquarium Support
         html: For other inquiries, please %{contact_support_link}.
-        text: For other inquiries, please contact AO3 Support at %{support_url}.
+        text: For other inquiries, please contact FicAquarium Support at %{support_url}.
       redirects:
-        faq: FAQ
-        html: If you've already uploaded a copy of these works and you did %{negation} use the import from URL feature, there will be two copies of the same work on AO3. Since duplicate works are not allowed on AO3, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the copy imported by Open Doors, consider adding the remaining copy to the imported archive's collection. For questions about how to delete works or add them to collections, check out AO3's %{faq_link}.
+        html: If you've already uploaded a copy of these works and you did %{negation} use the import from URL feature, there will be two copies of the same work on FicAquarium. Since duplicate works are not allowed on FicAquarium, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the imported copy, consider adding the remaining copy to the imported archive's collection.
         negation: NOT
-        text: 'If you''ve already uploaded a copy of these works and you did NOT use the import from URL feature, there will be two copies of the same work on AO3. Since duplicate works are not allowed on AO3, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the copy imported by Open Doors, consider adding the remaining copy to the imported archive''s collection. For questions about how to delete works or add them to collections, check out AO3''s FAQ: %{faq_url}.'
+        text: 'If you''ve already uploaded a copy of these works and you did NOT use the import from URL feature, there will be two copies of the same work on FicAquarium. Since duplicate works are not allowed on FicAquarium, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the imported copy, consider adding the remaining copy to the imported archive''s collection.'
       subject: "[%{app_name}] Works uploaded"
       work_info:
         html: "%{work_link} (%{fandom})"
@@ -690,63 +674,54 @@ en:
       introduction: 'We''re working hard to reply to everyone, and we''ll respond to you as soon as we can. Your communication is greatly valued, and it will be reviewed and answered by our volunteer Support team. In the meantime, here is a copy of the information you submitted through the Technical Support and Feedback form:'
       subject: "[%{app_name}] Support - %{summary}"
     invitation:
-      been_invited: You've been invited to join the Archive of Our Own!
+      been_invited: You've been invited to join FicAquarium!
       features: With an account, you can post fanworks, use bookmarks to keep track of works you enjoyed, receive subscription emails when your favorite creators or works update, customize the way the site looks for you, and more!
-      has_invited: "%{user_name} has invited you to join the Archive of Our Own!"
+      has_invited: "%{user_name} has invited you to join FicAquarium!"
       html:
-        about: The Archive of Our Own (AO3) is a free, noncommercial archive built by and for fans. Our servers are owned by our parent nonprofit, the %{otw_link}, which works to protect fan rights and preserve fanworks. We welcome all kinds of fanworks, including fanfiction, fanart, fanvids, and podfic from any fandom.
+        about: FicAquarium is a free, noncommercial archive built by and for fans. We welcome all kinds of fanworks, including fanfiction, fanart, fanvids, and podfic from any fandom.
         activation_support: After you sign up, you'll receive an account activation email. If you do not receive this email after 48 hours, please %{support_link}.
-        faq: For more information, please check %{faq_link}.
-        faq_link_text: our FAQ
         invitation_link_text: follow this link to sign up
         join: If you'd like to join us, please %{invitation_link}.
-        otw_link_text: Organization for Transformative Works
         support_link_text: contact Support
       subject: "[%{app_name}] Invitation"
       text:
-        about: The Archive of Our Own (AO3) is a free, noncommercial archive built by and for fans. Our servers are owned by our parent nonprofit, the Organization for Transformative Works (%{otw_url}), which works to protect fan rights and preserve fanworks. We welcome all kinds of fanworks, including fanfiction, fanart, fanvids, and podfic from any fandom.
+        about: FicAquarium is a free, noncommercial archive built by and for fans. We welcome all kinds of fanworks, including fanfiction, fanart, fanvids, and podfic from any fandom.
         activation_support: 'After you sign up, you''ll receive an account activation email. If you do not receive this email after 48 hours, please contact Support: %{support_url}.'
-        faq: 'For more information, please check our FAQ: %{faq_url}.'
         join: 'If you''d like to join us, please follow this link to sign up: %{invitation_url}.'
     invitation_to_claim:
       access:
         html: Depending on the archive, your works may have been imported as restricted to registered users only (to keep them out of Google searches). If this is the case, the works will only be accessible by logged-in users unless you choose to make them fully visible. For help unlocking, orphaning, or deleting your works, please %{contact_support_link}.
-        text: Depending on the archive, your works may have been imported as restricted to registered users only (to keep them out of Google searches). If this is the case, the works will only be accessible by logged-in users unless you choose to make them fully visible. For help unlocking, orphaning, or deleting your works, please contact AO3 Support.
+        text: Depending on the archive, your works may have been imported as restricted to registered users only (to keep them out of Google searches). If this is the case, the works will only be accessible by logged-in users unless you choose to make them fully visible. For help unlocking, orphaning, or deleting your works, please contact FicAquarium Support.
       claim_or_remove:
         html: Claim or remove your works here.
         text: 'Claim or remove your works here: %{claim_url}'
-      email_tips: If you're contacting us, please add email addresses from @transformativeworks.org to your list of safe contacts and check your spam folders for our reply.
+      email_tips: If you're contacting us, please add our email address to your list of safe contacts and check your spam folders for our reply.
       html:
-        ao3_news: AO3 News
-        contact_open_doors: contact Open Doors
-        contact_support: contact AO3 Support
-        faq: FAQ
-        faq_page: FAQ page
-        open_doors_name: Open Doors
-        tutorial_page: tutorial page
+        contact_open_doors: contact FicAquarium Support
+        contact_support: contact FicAquarium Support
       introduction:
-        html: You're receiving this email because an archive has recently been imported by %{open_doors_name_link} into the %{app_link} (%{app_short_name}), and we believe that the following fanworks belong to you. We'd like to give you a chance to claim (or delete/orphan) these works if you want to. And if you don't already have an account under a different email, we'd like to invite you aboard!
-        text: You're receiving this email because an archive has recently been imported by Open Doors (%{open_doors_link}) into the %{app_name} (%{app_short_name} - %{app_url}), and we believe that the following fanworks belong to you. We'd like to give you a chance to claim (or delete/orphan) these works if you want to. And if you don't already have an account under a different email, we'd like to invite you aboard!
+        html: You're receiving this email because an archive has recently been imported into the %{app_link} (%{app_short_name}), and we believe that the following fanworks belong to you. We'd like to give you a chance to claim (or delete/orphan) these works if you want to. And if you don't already have an account under a different email, we'd like to invite you aboard!
+        text: You're receiving this email because an archive has recently been imported into the %{app_name} (%{app_short_name} - %{app_url}), and we believe that the following fanworks belong to you. We'd like to give you a chance to claim (or delete/orphan) these works if you want to. And if you don't already have an account under a different email, we'd like to invite you aboard!
       mistake:
         html: If this is a mistake and these are not your works, please don't delete them! Please just %{contact_open_doors_link} and we will sort it out.
-        text: If this is a mistake and these are not your works, please don't delete them! Please just contact Open Doors (%{open_doors_link}) and we will sort it out.
+        text: If this is a mistake and these are not your works, please don't delete them! Please just contact FicAquarium Support (%{support_link}) and we will sort it out.
       more_info:
-        html: You can read announcements about recent archive moves at %{ao3_news_link}, and find additional information on Open Doors' %{faq_page_link} or %{tutorial_page_link}. For any questions not answered in the FAQ, tutorials, or this email, please %{contact_support_link}.
-        text: You can read announcements about recent archive moves at AO3 News (%{news_link}), and find additional information on Open Doors' FAQ page (%{open_doors_faq_link}) or tutorials page (%{open_doors_tutorial_link}). For any questions not answered in the FAQ, tutorials, or this email, please contact Support at %{support_link}.
+        html: For any questions not answered in this email, please %{contact_support_link}.
+        text: For any questions not answered in this email, please contact Support at %{support_link}.
       other_works:
         html: If you had other works on the imported archive under an email address you can no longer access, please %{contact_open_doors_link} with any information that can help verify your identity.
-        text: If you had other works on the imported archive under an email address you can no longer access, please contact Open Doors with any information that can help verify your identity.
+        text: If you had other works on the imported archive under an email address you can no longer access, please contact FicAquarium Support with any information that can help verify your identity.
       questions:
         html: For other inquiries, please %{contact_support_link}.
-        text: For other inquiries, please contact AO3 Support at %{support_link}.
+        text: For other inquiries, please contact FicAquarium Support at %{support_link}.
       redirects:
-        html: If you've already uploaded a copy of these works and you did %{negation} use the import from URL feature, there will be two copies of the same work on AO3. Since duplicate works are not allowed on AO3, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the copy imported by Open Doors, consider adding the remaining copy to the imported archive's collection. For questions about how to delete works or add them to collections, check out AO3's %{faq_link}.
+        html: If you've already uploaded a copy of these works and you did %{negation} use the import from URL feature, there will be two copies of the same work on FicAquarium. Since duplicate works are not allowed on FicAquarium, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the imported copy, consider adding the remaining copy to the imported archive's collection.
         negation: NOT
-        text: 'If you''ve already uploaded a copy of these works and you did NOT use the import from URL feature, there will be two copies of the same work on AO3. Since duplicate works are not allowed on AO3, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the copy imported by Open Doors, consider adding the remaining copy to the imported archive''s collection. For questions about how to delete works or add them to collections, check out AO3''s FAQ: %{faq_url}.'
+        text: 'If you''ve already uploaded a copy of these works and you did NOT use the import from URL feature, there will be two copies of the same work on FicAquarium. Since duplicate works are not allowed on FicAquarium, please delete one of the copies. It is up to you to decide which one to keep, though if you delete the imported copy, consider adding the remaining copy to the imported archive''s collection.'
       subject: "[%{app_name}] Invitation to claim works"
       unwanted:
-        html: If these works do belong to you, but you don't want them, you can orphan (so that they remain on AO3, but with your name removed) or delete them (so that they are entirely removed from AO3). You do not need to add these works to any account in order to orphan or delete them--you can do this directly from the claim link above. (For assistance, please %{contact_support_link}.)
-        text: If these works do belong to you, but you don't want them, you can orphan (so that they remain on AO3, but with your name removed) or delete them (so that they are entirely removed from AO3). You do not need to add these works to any account in order to orphan or delete them--you can do this directly from the claim link above. (For assistance, please contact Support at %{support_url}.)
+        html: If these works do belong to you, but you don't want them, you can orphan (so that they remain on FicAquarium, but with your name removed) or delete them (so that they are entirely removed from FicAquarium). You do not need to add these works to any account in order to orphan or delete them--you can do this directly from the claim link above. (For assistance, please %{contact_support_link}.)
+        text: If these works do belong to you, but you don't want them, you can orphan (so that they remain on FicAquarium, but with your name removed) or delete them (so that they are entirely removed from FicAquarium). You do not need to add these works to any account in order to orphan or delete them--you can do this directly from the claim link above. (For assistance, please contact Support at %{support_url}.)
       uploaded_list: 'The works uploaded include:'
       work_info:
         no_fandom: '- "%{work_title}" (%{work_url})'
@@ -754,11 +729,11 @@ en:
     invite_increase_notification:
       body:
         html:
-          one: We just wanted to let you know that you have %{count} new invitation, which can be used to create a new account at the Archive. You can invite a friend at %{invitation_page_link}.
-          other: We just wanted to let you know that you have %{count} new invitations, which can be used to create new accounts at the Archive. You can invite a friend at %{invitation_page_link}.
+          one: We just wanted to let you know that you have %{count} new invitation, which can be used to create a new account at FicAquarium. You can invite a friend at %{invitation_page_link}.
+          other: We just wanted to let you know that you have %{count} new invitations, which can be used to create new accounts at FicAquarium. You can invite a friend at %{invitation_page_link}.
         text:
-          one: We just wanted to let you know that you have %{count} new invitation, which can be used to create a new account at the Archive. You can invite a friend at your invitations page (%{invitation_page_url}).
-          other: We just wanted to let you know that you have %{count} new invitations, which can be used to create new accounts at the Archive. You can invite a friend at your invitations page (%{invitation_page_url}).
+          one: We just wanted to let you know that you have %{count} new invitation, which can be used to create a new account at FicAquarium. You can invite a friend at your invitations page (%{invitation_page_url}).
+          other: We just wanted to let you know that you have %{count} new invitations, which can be used to create new accounts at FicAquarium. You can invite a friend at your invitations page (%{invitation_page_url}).
       invitation_page_link_text: your invitations page
       subject: "[%{app_name}] New invitations"
     invite_request_declined:
@@ -779,15 +754,15 @@ en:
     prompter_notification:
       a_response_to_your_prompt:
         collection:
-          html: A response to your prompt has been posted in the %{collection_link} collection on the Archive of Our Own!
-          text: A response to your prompt has been posted in the "%{collection_title}" collection (%{collection_url}) on the Archive of Our Own!
-        no_collection: A response to your prompt has been posted on the Archive of Our Own!
+          html: A response to your prompt has been posted in the %{collection_link} collection on FicAquarium!
+          text: A response to your prompt has been posted in the "%{collection_title}" collection (%{collection_url}) on FicAquarium!
+        no_collection: A response to your prompt has been posted on FicAquarium!
       subject: "[%{app_name}] A response to your prompt"
     recipient_notification:
       collection:
-        html: A gift work has been posted for you in the %{collection_link} collection at the Archive of Our Own!
-        text: A gift work has been posted for you in the "%{collection_title}" collection (%{collection_url}) at the Archive of Our Own!
-      no_collection: A gift work has been posted for you at the Archive of Our Own!
+        html: A gift work has been posted for you in the %{collection_link} collection at FicAquarium!
+        text: A gift work has been posted for you in the "%{collection_title}" collection (%{collection_url}) at FicAquarium!
+      no_collection: A gift work has been posted for you at FicAquarium!
       subject:
         collection: "[%{app_name}][%{collection_title}] A gift work for you from %{collection_title}"
         no_collection: "[%{app_name}] A gift work for you"
@@ -806,20 +781,18 @@ en:
         html: Please %{activate_account_link}.
         text: 'Please follow this link to activate your account: %{activate_account_url}'
       activate_your_account: follow this link to activate your account
-      admin_posts: AO3 News
-      bye: We hope you enjoy using the Archive.
+      bye: We hope you enjoy using FicAquarium.
       contact_support: contact Support
-      faq: FAQ
       features:
-        html: Once your account is up and running, you can post your fanworks, set up email subscriptions to let you know when your favorite creators or works have updated, set preferences to customize the way the site looks and works for you, keep track of the works you've accessed on the Archive via your history, and much more.
-        text: Once your account is up and running, you can post your fanworks, set up email subscriptions to let you know when your favorite creators or works have updated, set preferences to customize the way the site looks and works for you, keep track of the works you've accessed on the Archive via your history, and much more.
+        html: Once your account is up and running, you can post your fanworks, set up email subscriptions to let you know when your favorite creators or works have updated, set preferences to customize the way the site looks and works for you, keep track of the works you've accessed on FicAquarium via your history, and much more.
+        text: Once your account is up and running, you can post your fanworks, set up email subscriptions to let you know when your favorite creators or works have updated, set preferences to customize the way the site looks and works for you, keep track of the works you've accessed on FicAquarium via your history, and much more.
       information:
-        html: There's lots of information and advice on how to use the Archive in our %{faq_link}. You'll find the latest news about site developments on %{admin_posts_link}. If you need more help, run into a bug, or have questions or comments, please %{contact_support_link}, who are always happy to help out.
-        text: 'There''s lots of information and advice on how to use the Archive in our FAQ at %{faq_url}. You''ll find the latest news about site developments on AO3 News at %{admin_posts_url}. If you need more help, run into a bug, or have questions or comments, please contact Support, who are always happy to help out: %{contact_support_url}.'
+        html: If you need more help, run into a bug, or have questions or comments, please %{contact_support_link}, who are always happy to help out.
+        text: 'If you need more help, run into a bug, or have questions or comments, please contact Support, who are always happy to help out: %{contact_support_url}.'
       subject: "[%{app_name}] Activate your account"
       welcome:
-        html: Welcome to the Archive of Our Own, %{login}!
-        text: Welcome to the Archive of Our Own, %{login}!
+        html: Welcome to FicAquarium, %{login}!
+        text: Welcome to FicAquarium, %{login}!
   users:
     mailer:
       confirmation_instructions:

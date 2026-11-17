@@ -5,13 +5,11 @@
 <%= t ".been_invited" %>
 <% end %>
 
-<%= t ".text.about", otw_url: "https://www.transformativeworks.org" %>
+<%= t ".text.about" %>
 
 <%= t ".features" %>
 
 <%= t ".text.join", invitation_url: signup_url(invitation_token: @invitation.token) %>
 
-<%= t ".text.activation_support", support_url: new_feedback_report_url %>
-
-<%= t ".text.faq", faq_url: archive_faqs_url %>
+<%= t ".text.activation_support", support_url: new_abuse_report_url %>
 <% end %>

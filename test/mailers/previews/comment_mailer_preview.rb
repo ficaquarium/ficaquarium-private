@@ -1,5 +1,5 @@
 class CommentMailerPreview < ApplicationMailerPreview
-  [:admin_post, :tag, :titled_chapter, :untitled_chapter, :work].each do |creation_type|
+  [:tag, :titled_chapter, :untitled_chapter, :work].each do |creation_type|
     # Sent to a user when they get a comment on a top-level creation
     define_method :"comment_notification_#{creation_type}" do
       recipient = (creation_type == :admin_post ? create(:admin) : create(:user, :for_mailer_preview))
