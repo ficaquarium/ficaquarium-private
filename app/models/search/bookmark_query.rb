@@ -73,8 +73,18 @@ class BookmarkQuery < Query
   def exclusion_filters
     @exclusion_filters ||= make_list(
       tag_exclusion_filter,
-      named_tag_exclusion_filter
+      named_tag_exclusion_filter,
+      blocked_users_exclusion_filter
     )
+  end
+
+  # drop blocked users
+  def blocked_users_exclusion_filter
+    user = User.current_user
+    return unless user.is_a?(User)
+
+    ids = user.block_relationship_ids
+    terms_filter(:user_id, ids) if ids.present?
   end
 
   def add_owner

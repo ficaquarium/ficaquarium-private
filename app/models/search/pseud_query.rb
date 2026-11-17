@@ -21,6 +21,19 @@ class PseudQuery < Query
     [collection_filter, fandom_filter].flatten.compact
   end
 
+  # hide from blocked users
+  def exclusion_filters
+    [blocked_users_exclusion_filter].flatten.compact
+  end
+
+  def blocked_users_exclusion_filter
+    user = User.current_user
+    return unless user.is_a?(User)
+
+    ids = user.block_relationship_ids
+    { terms: { user_id: ids } } if ids.present?
+  end
+
   def queries
     [general_query, name_query].compact
   end

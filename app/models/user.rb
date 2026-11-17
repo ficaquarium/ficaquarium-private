@@ -79,6 +79,14 @@ class User < ApplicationRecord
           -> { where(blocker: User.current_user) },
           class_name: "Block", foreign_key: :blocked_id, inverse_of: :blocked
 
+  # ids of all users we've blocked or who have blocked us (bidirectional)
+  def block_relationship_ids
+    @block_relationship_ids ||= (
+      Block.where(blocker_id: id).pluck(:blocked_id) +
+      Block.where(blocked_id: id).pluck(:blocker_id)
+    ).uniq
+  end
+
   has_many :mutes_as_muted, class_name: "Mute", dependent: :delete_all, inverse_of: :muted, foreign_key: :muted_id
   has_many :mutes_as_muter, class_name: "Mute", dependent: :delete_all, inverse_of: :muter, foreign_key: :muter_id
   has_many :muted_users, through: :mutes_as_muter, source: :muted

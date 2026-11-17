@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   include ActiveStorage::SetCurrent
   include Pundit::Authorization
+  include BlockHelper
   protect_from_forgery with: :exception, prepend: true
   rescue_from ActionController::InvalidAuthenticityToken, with: :display_auth_error
 
@@ -278,10 +279,23 @@ public
     false
   end
 
+  # denied b/c blocked
+  def blocked_access_denied
+    respond_to do |format|
+      format.html do
+        flash[:error] = t("blocked.blocked_access")
+        redirect_to(logged_in? ? user_path(current_user) : root_path)
+      end
+      format.json { render json: { errors: [t("blocked.blocked_access")] }, status: :forbidden }
+      format.any { head :forbidden }
+    end
+    false
+  end
+
   def admin_only_access_denied
     respond_to do |format|
       format.html do
-        flash[:error] = t("admin.access.page_access_denied") 
+        flash[:error] = t("admin.access.page_access_denied")
         redirect_to root_path
       end
       format.json do
@@ -496,6 +510,8 @@ public
   # Make sure the user is allowed to see a specific page
   # includes a special case for restricted works and series, since we want to encourage people to sign up to read them
   def check_visibility
+    return blocked_access_denied if @check_visibility_of && blocked_relationship?(@check_visibility_of)
+
     if @check_visibility_of.respond_to?(:restricted) && @check_visibility_of.restricted && User.current_user.nil?
       redirect_to new_user_session_path(restricted: true, return_to: request.fullpath)
     elsif @check_visibility_of.is_a? Skin
@@ -523,6 +539,8 @@ public
   # Checks if user is logged in if parent item is restricted
   def check_visibility_for(parent)
     return if logged_in_as_admin? || current_user_owns?(parent) # Admins and the owner can see all related pages
+
+    return blocked_access_denied if blocked_relationship?(parent)
 
     access_denied(redirect: root_path) if parent.try(:hidden_by_admin) || parent.try(:in_unrevealed_collection) || (parent.respond_to?(:visible?) && !parent.visible?)
   end

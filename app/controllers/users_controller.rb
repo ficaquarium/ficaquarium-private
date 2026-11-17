@@ -3,6 +3,11 @@ class UsersController < ApplicationController
   before_action :load_user, except: [:activate, :delete_confirmation, :index]
   before_action :check_ownership, except: [:activate, :change_username, :changed_username, :delete_confirmation, :index, :show]
   before_action :check_ownership_or_admin, only: [:change_username, :changed_username]
+  before_action :reject_if_blocked, only: [:show]
+
+  def reject_if_blocked
+    blocked_access_denied if blocked_relationship?(@user)
+  end
 
   def load_user
     @user = User.find_by!(login: params[:id])

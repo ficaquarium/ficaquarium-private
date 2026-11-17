@@ -2,6 +2,16 @@ class KudosController < ApplicationController
   before_action :load_parent, only: [:index]
   before_action :check_parent_visible, only: [:index]
   before_action :admin_logout_required, only: [:create]
+  before_action :reject_blocked_kudos, only: [:create]
+
+  # can't interact w/ blocked users
+  def reject_blocked_kudos
+    commentable = Kudo.new(kudo_params).commentable
+    return if commentable.nil?
+
+    target = commentable.respond_to?(:work) ? commentable.work : commentable
+    blocked_access_denied if target && blocked_relationship?(target)
+  end
 
   def load_parent
     return @work = Work.find(params[:work_id]) if params[:work_id]

@@ -3,6 +3,11 @@ class PseudsController < ApplicationController
   before_action :check_ownership, only: [:create, :destroy, :new]
   before_action :check_ownership_or_admin, only: [:edit, :update]
   before_action :check_user_status, only: [:new, :create, :edit, :update]
+  before_action :reject_if_blocked, only: [:show, :index]
+
+  def reject_if_blocked
+    blocked_access_denied if blocked_relationship?(@user)
+  end
 
   def load_user
     @user = User.find_by!(login: params[:user_id])

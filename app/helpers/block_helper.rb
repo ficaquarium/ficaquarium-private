@@ -26,6 +26,17 @@ module BlockHelper
     blocker.any?(&:block_of_current_user)
   end
 
+  # blocked either way?
+  def blocked_relationship?(object)
+    return false unless current_user
+
+    others = users_for(object)
+    return false if others.include?(current_user)
+
+    ids = current_user.block_relationship_ids
+    others.any? { |u| u && ids.include?(u.id) }
+  end
+
   def blocked_by_comment?(comment)
     (comment.is_a?(Comment) || comment.is_a?(CommentDecorator)) &&
       comment.parent_type != "Tag" &&

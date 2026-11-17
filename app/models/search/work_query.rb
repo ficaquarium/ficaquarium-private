@@ -30,8 +30,18 @@ class WorkQuery < Query
   def exclusion_filters
     @exclusion_filters ||= [
       tag_exclusion_filter,
-      named_tag_exclusion_filter
+      named_tag_exclusion_filter,
+      blocked_users_exclusion_filter
     ].flatten.compact
+  end
+
+  # drop blocked users
+  def blocked_users_exclusion_filter
+    user = User.current_user
+    return unless user.is_a?(User)
+
+    ids = user.block_relationship_ids
+    terms_filter(:user_ids, ids) if ids.present?
   end
 
   # Combine the available queries

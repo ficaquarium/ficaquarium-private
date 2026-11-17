@@ -26,6 +26,9 @@ class SubscriptionsController < ApplicationController
   def create
     @subscription = @user.subscriptions.build(subscription_params)
 
+    subscribable = @subscription.subscribable
+    return blocked_access_denied if subscribable && blocked_relationship?(subscribable)
+
     success_message = ts("You are now following %{name}. If you'd like to stop receiving email updates, you can unsubscribe from <a href=\"#{user_subscriptions_path}\">your Subscriptions page</a>.", name: @subscription.name).html_safe
     if @subscription.save
       respond_to do |format|
