@@ -15,7 +15,7 @@ module Otwarchive
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks])
+    config.autoload_lib(ignore: %w[assets tasks resend_delivery.rb])
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -135,6 +135,22 @@ module Otwarchive
                                                   password: ArchiveConfig.SMTP_PASSWORD,
                                                   authentication: ArchiveConfig.SMTP_AUTHENTICATION
                                                 })
+    end
+
+    # No SMTP relay yet: set MAIL_DELIVERY_METHOD: file in local.yml to write
+    # outgoing mail under storage/mails instead of failing.
+    # Or MAIL_DELIVERY_METHOD: resend (+ RESEND_API_KEY) to send over Resend's
+    # HTTPS API when the host blocks outbound SMTP.
+    case ArchiveConfig.MAIL_DELIVERY_METHOD.to_s
+    when "file"
+      config.action_mailer.delivery_method = :file
+      config.action_mailer.file_settings = { location: Rails.root.join("storage/mails").to_s }
+    when "resend"
+      # registered before the railtie applies config.action_mailer.* (needs resend_settings=)
+      require_relative "../lib/resend_delivery"
+      ActiveSupport.on_load(:action_mailer) { add_delivery_method :resend, ::ResendDelivery }
+      config.action_mailer.delivery_method = :resend
+      config.action_mailer.resend_settings = { api_key: ArchiveConfig.RESEND_API_KEY }
     end
 
     # Disable ActiveStorage things that we don't need and can hit the DB hard

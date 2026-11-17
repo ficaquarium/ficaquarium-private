@@ -45,6 +45,8 @@ TAG_WRANGLER_SUPERVISORS_ADDRESS: 'tagwranglers-personnel@example.org'
 # and your deploy file.
 PERFORM_DELIVERIES: false
 
+MAIL_DELIVERY_METHOD: smtp
+
 # email server
 SMTP_SERVER: localhost
 SMTP_PORT: 25
