@@ -1,6 +1,7 @@
 class DownloadsController < ApplicationController
 
   before_action :load_work, only: :show
+  before_action :check_download_permissions, only: :show
   before_action :check_download_posted_status, only: :show
   before_action :check_download_visibility, only: :show
   around_action :remove_downloads, only: :show
@@ -25,6 +26,17 @@ class DownloadsController < ApplicationController
   end
 
 protected
+
+  def check_download_permissions
+    case @work.download_access_for(current_user, admin: logged_in_as_admin?)
+    when :login
+      flash[:notice] = t("downloads.login_required")
+      redirect_to new_user_session_path(return_to: work_path(@work))
+    when :disabled
+      flash[:error] = t("downloads.disabled_by_creator")
+      redirect_to work_path(@work)
+    end
+  end
 
   # Set up the work and check revealed status
   # Once a format has been created, we want nginx to be able to serve

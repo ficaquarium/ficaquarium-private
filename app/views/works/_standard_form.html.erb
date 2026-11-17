@@ -299,6 +299,21 @@
         </fieldset>
       </dd>
 
+      <dt class="permissions downloads">
+        <%= t(".download_permissions.label") %>
+      </dt>
+      <dd class="permissions downloads">
+        <fieldset>
+          <%=
+            radio_button_list(f, :download_permissions, [
+              [:enable_all, t(".download_permissions.enable_all")],
+              [:users_only, t(".download_permissions.users_only")],
+              [:disable_all, t(".download_permissions.disable_all")]
+            ])
+          %>
+        </fieldset>
+      </dd>
+
     </dl>
   </fieldset>
   <% unless @chapters %>

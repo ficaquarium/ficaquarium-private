@@ -1022,6 +1022,8 @@ en:
         work: Please note that comments cannot be unapproved once you have reviewed them. After you delete any comments you do not wish to appear on your work, you can approve all that remain.
       page_heading_html: Unreviewed Comments on %{commentable_link}
   downloads:
+    disabled_by_creator: The creator has turned off downloads for this work.
+    login_required: Please log in to download works.
     download_afterword:
       afterword: Afterword
       comment: drop by the Archive and comment
@@ -3742,6 +3744,11 @@ en:
       select: Select work skin
     standard_form:
       collectibles_add_to_collection_help_title: Adding To Collections
+      download_permissions:
+        disable_all: No one can download this work
+        enable_all: Anyone can download this work
+        label: Who can download this work
+        users_only: Only logged-in users can download this work
       deleted_work: Deleted work
       header: This work is a remix, a translation, a podfic, or was inspired by another work
       privacy_moderated_commenting_help_title: Comments moderated

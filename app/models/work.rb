@@ -228,6 +228,21 @@ class Work < ApplicationRecord
     disable_all: 2
   }, suffix: :comments, default: 1, validate: { message: :invalid_permissions }
 
+  enum :download_permissions, {
+    enable_all: 0,
+    users_only: 1,
+    disable_all: 2
+  }, suffix: :downloads, default: 1, validate: { message: :invalid_permissions }
+
+  def download_access_for(user, admin: false)
+    return :ok if admin
+    return :ok if user.is_a?(User) && user.is_author_of?(self)
+    return :disabled if disable_all_downloads?
+    return :login if users_only_downloads? && !user.is_a?(User)
+
+    :ok
+  end
+
   ########################################################################
   # HOOKS
   # These are methods that run before/after saves and updates to ensure
