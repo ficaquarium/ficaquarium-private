@@ -2,10 +2,7 @@ class Collection < ApplicationRecord
   include Filterable
   include WorksOwner
   include Searchable
-
-  has_one_attached :icon do |attachable|
-    attachable.variant(:standard, resize_to_limit: [100, 100], loader: { n: -1 })
-  end
+  include IconAttachable
 
   # i18n-tasks-use t("errors.attributes.icon.invalid_format")
   # i18n-tasks-use t("errors.attributes.icon.too_large")

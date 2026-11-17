@@ -48,9 +48,7 @@ class Skin < ApplicationRecord
 
   accepts_nested_attributes_for :skin_parents, allow_destroy: true, reject_if: proc { |attrs| attrs[:position].blank? || (attrs[:parent_skin_title].blank? && attrs[:parent_skin_id].blank?) }
 
-  has_one_attached :icon do |attachable|
-    attachable.variant(:standard, resize_to_limit: [100, 100], loader: { n: -1 })
-  end
+  include IconAttachable
 
   # i18n-tasks-use t("errors.attributes.icon.invalid_format")
   # i18n-tasks-use t("errors.attributes.icon.too_large")
@@ -240,6 +238,16 @@ class Skin < ApplicationRecord
     margin.present? || font.present? || background_color.present? || foreground_color.present? || base_em.present? || paragraph_margin.present? || headercolor.present? || accent_color.present?
   end
 
+  # minify css
+  def self.minify_css(css)
+    return css if css.blank?
+    css.gsub(%r{/\*.*?\*/}m, "")
+       .gsub(/^[ \t]+/, "")
+       .gsub(/[ \t]+$/, "")
+       .gsub(/\n{2,}/, "\n")
+       .strip
+  end
+
   # create the minimal number of files we can, containing all the css for this entire skin
   def cache!
     self.clear_cache!
@@ -257,7 +265,7 @@ class Skin < ApplicationRecord
         if css_to_cache.present?
           cache_filename = skin_dir + "#{file_count}_#{last_role}.css"
           file_count+=1
-          File.open(cache_filename, 'w') {|f| f.write(css_to_cache)}
+          File.open(cache_filename, 'w') {|f| f.write(Skin.minify_css(css_to_cache))}
           css_to_cache = ""
         end
         last_role = next_skin.get_sheet_role
@@ -267,7 +275,7 @@ class Skin < ApplicationRecord
     # TODO this repetition is all wrong but my brain is fried
     if css_to_cache.present?
       cache_filename = skin_dir + "#{file_count}_#{last_role}.css"
-      File.open(cache_filename, 'w') {|f| f.write(css_to_cache)}
+      File.open(cache_filename, 'w') {|f| f.write(Skin.minify_css(css_to_cache))}
       css_to_cache = ""
     end
     self.cached = true
