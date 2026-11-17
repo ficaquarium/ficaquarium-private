@@ -9,7 +9,7 @@ class CommentDecorator < SimpleDelegator
     # the order they were posted. This will ensure that when we process a
     # reply, its commentable has already been processed, and will also ensure
     # that the replies to a comment are displayed in the correct order:
-    Comment.for_display.where(thread: thread_ids).order(:thread, :id).each do |comment|
+    Comment.for_display.not_by_blocked(User.current_user).where(thread: thread_ids).order(:thread, :id).each do |comment|
       wrapped = CommentDecorator.new(comment)
       wrapped_by_id[comment.id] = wrapped
 
@@ -30,7 +30,7 @@ class CommentDecorator < SimpleDelegator
 
     wrapped = thread_ids.map do |id|
       comments_by_id[id]
-    end
+    end.compact
 
     thread_ids.replace(wrapped)
   end
@@ -43,7 +43,7 @@ class CommentDecorator < SimpleDelegator
 
     wrapped = comments.map do |comment|
       comments_by_id[comment.id]
-    end
+    end.compact
 
     comments.replace(wrapped)
   end

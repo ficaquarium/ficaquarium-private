@@ -102,6 +102,16 @@ class Comment < ApplicationRecord
     ).merge(Pseud.with_attached_icon)
   }
 
+  # hide comments by blocked users
+  scope :not_by_blocked, lambda { |user|
+    next all unless user.is_a?(User)
+
+    blocked_pseud_ids = Pseud.where(user_id: user.block_relationship_ids).pluck(:id)
+    next all if blocked_pseud_ids.blank?
+
+    where("comments.pseud_id IS NULL OR comments.pseud_id NOT IN (?)", blocked_pseud_ids)
+  }
+
   # Gets methods and associations from acts_as_commentable plugin
   acts_as_commentable
   has_comment_methods
