@@ -901,6 +901,9 @@ SECONDS_UNTIL_BOOKMARK_INDEX_EXPIRE: 1800
 # Cache duration for commentable kudos list of names
 MINUTES_UNTIL_COMMENTABLE_KUDOS_LISTS_EXPIRE: 60
 
+# hours to retract kudos
+KUDOS_RETRACT_WINDOW_HOURS: 24
+
 # Cache duration for comment counts:
 SECONDS_UNTIL_COMMENT_COUNTS_EXPIRE: 3600
 

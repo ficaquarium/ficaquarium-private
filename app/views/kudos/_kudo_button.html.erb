@@ -1,0 +1,13 @@
+<% # expects local variable kudos_target (Work or AdminPost) %>
+<% own_kudo = current_user.is_a?(User) ? kudos_target.kudos.find_by(user_id: current_user.id) : nil %>
+<% if own_kudo&.retractable_by?(current_user) %>
+  <%= button_to t("kudos.kudo_button.remove"), kudo_path(own_kudo),
+        method: :delete, form: { id: "remove_kudo" },
+        data: { confirm: t("kudos.kudo_button.remove_confirm", hours: ArchiveConfig.KUDOS_RETRACT_WINDOW_HOURS) } %>
+<% else %>
+  <%= form_for(:kudo, url: kudos_path, html: { method: "post", id: "new_kudo" }) do |kudo_form| %>
+    <%= kudo_form.hidden_field :commentable_id, value: kudos_target.id %>
+    <%= kudo_form.hidden_field :commentable_type, value: kudos_target.is_a?(AdminPost) ? "AdminPost" : "Work" %>
+    <%= kudo_form.submit t("comments.commentable.kudos"), id: "kudo_submit" %>
+  <% end %>
+<% end %>

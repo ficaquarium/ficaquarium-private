@@ -602,7 +602,7 @@ Rails.application.routes.draw do
     resources :collection_items
   end
 
-  resources :kudos, only: [:create]
+  resources :kudos, only: [:create, :destroy]
 
   resources :skins do
     member do

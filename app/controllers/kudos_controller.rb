@@ -1,7 +1,8 @@
 class KudosController < ApplicationController
   before_action :load_parent, only: [:index]
   before_action :check_parent_visible, only: [:index]
-  before_action :admin_logout_required, only: [:create]
+  before_action :admin_logout_required, only: [:create, :destroy]
+  before_action :users_only, only: [:destroy]
   before_action :reject_blocked_kudos, only: [:create]
 
   # can't interact w/ blocked users
@@ -98,6 +99,26 @@ class KudosController < ApplicationController
         render json: { error_message: error_message }, status: :unprocessable_entity
       end
     end
+  end
+
+  def destroy
+    kudo = current_user.kudos.find_by(id: params[:id])
+    if kudo.nil?
+      flash[:kudos_error] = t(".not_found")
+      redirect_back_or_to(root_path) and return
+    end
+
+    commentable = kudo.commentable
+    if kudo.retractable_by?(current_user)
+      kudo.retract!
+      flash[:kudos_notice] = t(".success")
+    else
+      flash[:kudos_error] = t(".not_allowed", hours: ArchiveConfig.KUDOS_RETRACT_WINDOW_HOURS)
+    end
+    redirect_to kudos_redirect_path(commentable)
+  rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+    flash[:kudos_error] = t(".not_allowed", hours: ArchiveConfig.KUDOS_RETRACT_WINDOW_HOURS)
+    redirect_to kudos_redirect_path(commentable || root_path)
   end
 
   private

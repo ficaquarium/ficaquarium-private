@@ -75,6 +75,36 @@ class Kudo < ApplicationRecord
     end
   end
 
+  # enforce retraction rules
+  def retractable_by?(someone)
+    return false unless someone.is_a?(User) && user_id.present? && user_id == someone.id
+    return false if created_at.blank? || created_at < ArchiveConfig.KUDOS_RETRACT_WINDOW_HOURS.hours.ago
+
+    !KudoRetraction.exists?(user_id: user_id, commentable_type: commentable_type, commentable_id: commentable_id)
+  end
+
+  def retract!
+    transaction do
+      KudoRetraction.create!(user_id: user_id, commentable_type: commentable_type, commentable_id: commentable_id)
+      destroy!
+    end
+  end
+
+  # drop from notif email
+  after_destroy :unqueue_notification
+  def unqueue_notification
+    return unless commentable.respond_to?(:pseuds)
+
+    commentable.pseuds.map(&:user).uniq.each do |author|
+      next if author.nil?
+
+      REDIS_KUDOS.lrem("kudos_#{author.id}_#{commentable_type}_#{commentable_id}", 1, name)
+    end
+  rescue StandardError => e
+    Rails.logger.warn("kudo unqueue failed: #{e.class}: #{e.message}")
+  end
+
+  after_destroy :expire_caches
   after_save :expire_caches
   def expire_caches
     if commentable_type == "Work"

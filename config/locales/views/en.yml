@@ -2748,6 +2748,9 @@ en:
         one: There is currently %{count} person on the waiting list.
         other: There are currently %{count} people on the waiting list.
   kudos:
+    kudo_button:
+      remove: Remove Kudos
+      remove_confirm: Remove your kudos? You can only take back kudos once per work, within %{hours} hours of leaving them.
     guest_header:
       one: "%{count} guest has also left kudos"
       other: "%{count} guests have also left kudos"

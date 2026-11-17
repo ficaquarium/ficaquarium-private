@@ -36,12 +36,8 @@
 
     <% kudos_target = @admin_post || @work %>
     <% if !logged_in_as_admin? && (@admin_post || (@work && !is_author_of?(@work) && !blocked_by?(@work))) %>
-      <li>
-        <%= form_for(:kudo, url: kudos_path, html: { method: "post", id: "new_kudo" }) do |kudo_form| %>
-          <%= kudo_form.hidden_field :commentable_id, value: kudos_target.id %>
-          <%= kudo_form.hidden_field :commentable_type, value: @admin_post ? "AdminPost" : "Work" %>
-          <%= kudo_form.submit t(".kudos"), id: "kudo_submit" %>
-        <% end %>
+      <li id="kudo_action">
+        <%= render "kudos/kudo_button", kudos_target: kudos_target %>
       </li>
     <% end %>
     <% if @work && is_maintainer? %>

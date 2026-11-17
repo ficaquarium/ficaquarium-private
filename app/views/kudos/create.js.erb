@@ -1,2 +1,5 @@
-$j("#kudos").replaceWith("<%= escape_javascript(render "kudos/kudos", 
+$j("#kudos").replaceWith("<%= escape_javascript(render "kudos/kudos",
                           { kudos: @kudos, commentable: @commentable, guest_kudos_count: @commentable.guest_kudos_count }) %>");
+<% if current_user.is_a?(User) %>
+$j("#kudo_action").html("<%= escape_javascript(render "kudos/kudo_button", kudos_target: @commentable) %>");
+<% end %>
