@@ -1,21 +1,264 @@
+/* ficaquarium palette */
+:root {
+  color-scheme: light dark;
+  --fa-bd-006666: #006666;
+  --fa-bd-2a2a2a: #2a2a2a;
+  --fa-bd-2a547c: #2a547c;
+  --fa-bd-333333: #333333;
+  --fa-bd-444444: #444444;
+  --fa-bd-555555: #555555;
+  --fa-bd-660000: #07172f;
+  --fa-bd-888888: #888888;
+  --fa-bd-990000: #01b4da;
+  --fa-bd-999999: #999999;
+  --fa-bd-aaaaaa: #aaaaaa;
+  --fa-bd-bbbbbb: #bbbbbb;
+  --fa-bd-c2d2df: #c2d2df;
+  --fa-bd-c8c8c8: #c8c8c8;
+  --fa-bd-cc0000: #cc0000;
+  --fa-bd-cccccc: #cccccc;
+  --fa-bd-d1e1ef: #d1e1ef;
+  --fa-bd-d89e36: #d89e36;
+  --fa-bd-dddddd: #dddddd;
+  --fa-bd-edb202: #edb202;
+  --fa-bd-eeeeee: #eeeeee;
+  --fa-bd-f3efec: #d4f2f8;
+  --fa-bd-ffffff: #ffffff;
+  --fa-bg-006666: #006666;
+  --fa-bg-2a547c: #2a547c;
+  --fa-bg-770000: #07172f;
+  --fa-bg-990000: #07172f;
+  --fa-bg-aa0000: #022d50;
+  --fa-bg-b3ccb3: #b3ccb3;
+  --fa-bg-bbbbbb: #bbbbbb;
+  --fa-bg-cccccc: #cccccc;
+  --fa-bg-d1e1ef: #d1e1ef;
+  --fa-bg-d1f0d1: #d1f0d1;
+  --fa-bg-d8bebe: #91e0ef;
+  --fa-bg-dddddd: #dddddd;
+  --fa-bg-deffde: #deffde;
+  --fa-bg-e0efe9: #e0efe9;
+  --fa-bg-eaeaea: #eaeaea;
+  --fa-bg-ededed: #ededed;
+  --fa-bg-eeeeee: #eeeeee;
+  --fa-bg-efd1d1: #c8eff7;
+  --fa-bg-f3efec: #eef9fc;
+  --fa-bg-f3f3f3: #f3f3f3;
+  --fa-bg-fece3f: #fece3f;
+  --fa-bg-fedede: #e6f8fb;
+  --fa-bg-ffe34e: #ffe34e;
+  --fa-bg-ffffff: #ffffff;
+  /* form field */
+  --fa-field-bg: #ffffff;
+  --fa-field-fg: #07172f;
+  --fa-field-bg-focus: #eef9fc;
+  /* wash */
+  --fa-field-wash: rgba(255, 255, 255, 0.58);
+  --fa-field-wash-focus: rgba(255, 255, 255, 0.70);
+  --fa-bg-rgba204-098: rgba(204, 204, 204, 0.98);
+  --fa-bg-rgba221-098: rgba(221, 221, 221, 0.98);
+  --fa-bg-rgba255-025: rgba(255, 255, 255, 0.25);
+  --fa-bg-rgba255-09: rgba(255, 255, 255, 0.9);
+  --fa-fg-000000: #07172f;
+  --fa-fg-006666: #006666;
+  --fa-fg-006699: #006699;
+  --fa-fg-008000: #008000;
+  --fa-fg-111111: #07172f;
+  --fa-fg-220000: #220000;
+  --fa-fg-2a2a2a: #07172f;
+  --fa-fg-2a547c: #2a547c;
+  --fa-fg-330000: #330000;
+  --fa-fg-333333: #263752;
+  --fa-fg-440000: #440000;
+  --fa-fg-444444: #263752;
+  --fa-fg-550000: #550000;
+  --fa-fg-660000: #006a82;
+  --fa-fg-666666: #666666;
+  --fa-fg-770000: #006a82;
+  --fa-fg-777777: #777777;
+  --fa-fg-876714: #876714;
+  --fa-fg-880000: #880000;
+  --fa-fg-990000: #0083a0;
+  --fa-fg-999999: #999999;
+  --fa-fg-aaaaaa: #aaaaaa;
+  --fa-fg-eeeeee: #eeeeee;
+  --fa-fg-ff0000: #ff0000;
+  --fa-fg-ffffff: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fa-bd-006666: #0b4f5c;
+    --fa-bd-2a2a2a: #30458e;
+    --fa-bd-2a547c: #9db0ee;
+    --fa-bd-333333: #30458e;
+    --fa-bd-444444: #30458e;
+    --fa-bd-555555: #30458e;
+    --fa-bd-660000: #30458e;
+    --fa-bd-888888: #30458e;
+    --fa-bd-990000: #30458e;
+    --fa-bd-999999: #30458e;
+    --fa-bd-aaaaaa: #30458e;
+    --fa-bd-bbbbbb: #30458e;
+    --fa-bd-c2d2df: #30458e;
+    --fa-bd-c8c8c8: #30458e;
+    --fa-bd-cc0000: #cc0000;
+    --fa-bd-cccccc: #1f3d6b;
+    --fa-bd-d1e1ef: #30458e;
+    --fa-bd-d89e36: #4f4214;
+    --fa-bd-dddddd: #1f3d6b;
+    --fa-bd-edb202: #edb202;
+    --fa-bd-eeeeee: #1f3d6b;
+    --fa-bd-f3efec: #163a66;
+    --fa-bd-ffffff: #1f3d6b;
+    --fa-bg-006666: #0b4f5c;
+    --fa-bg-2a547c: #30458e;
+    --fa-bg-770000: #022d50;
+    --fa-bg-990000: #30458e;
+    --fa-bg-aa0000: #30458e;
+    --fa-bg-b3ccb3: #1f5a50;
+    --fa-bg-bbbbbb: #1a3561;
+    --fa-bg-cccccc: #1a3561;
+    --fa-bg-d1e1ef: #0e2f5a;
+    --fa-bg-d1f0d1: #0f3b3a;
+    --fa-bg-d8bebe: #30458e;
+    --fa-bg-dddddd: #022d50;
+    --fa-bg-deffde: #14452e;
+    --fa-bg-e0efe9: #0f3b3a;
+    --fa-bg-eaeaea: #0b2240;
+    --fa-bg-ededed: #0b2240;
+    --fa-bg-eeeeee: #0b2240;
+    --fa-bg-efd1d1: #1c2f6b;
+    --fa-bg-f3efec: #0a2445;
+    --fa-bg-f3f3f3: #0b2240;
+    --fa-bg-fece3f: #fece3f;
+    --fa-bg-fedede: #0c2a55;
+    --fa-bg-ffe34e: #3d3206;
+    --fa-bg-ffffff: #07172f;
+    --fa-field-bg: #1d2838;
+    --fa-field-fg: #e6f2fb;
+    --fa-field-bg-focus: #25303f;
+    /* dark wash */
+    --fa-field-wash: rgba(10, 15, 24, 0.84);
+    --fa-field-wash-focus: rgba(10, 15, 24, 0.90);
+    --fa-bg-rgba204-098: rgba(2, 45, 80, 0.98);
+    --fa-bg-rgba221-098: rgba(2, 45, 80, 0.98);
+    --fa-bg-rgba255-025: rgba(7, 23, 47, 0.25);
+    --fa-bg-rgba255-09: rgba(7, 23, 47, 0.9);
+    --fa-fg-000000: #d9edf9;
+    --fa-fg-006666: #6fd0d0;
+    --fa-fg-006699: #006699;
+    --fa-fg-008000: #7fd6a0;
+    --fa-fg-111111: #d9edf9;
+    --fa-fg-220000: #220000;
+    --fa-fg-2a2a2a: #d9edf9;
+    --fa-fg-2a547c: #9db0ee;
+    --fa-fg-330000: #330000;
+    --fa-fg-333333: #c2d6e6;
+    --fa-fg-440000: #440000;
+    --fa-fg-444444: #c2d6e6;
+    --fa-fg-550000: #550000;
+    --fa-fg-660000: #b8c6f3;
+    --fa-fg-666666: #c2d6e6;
+    --fa-fg-770000: #b8c6f3;
+    --fa-fg-777777: #c2d6e6;
+    --fa-fg-876714: #876714;
+    --fa-fg-880000: #880000;
+    --fa-fg-990000: #9db0ee;
+    --fa-fg-999999: #8399bf;
+    --fa-fg-aaaaaa: #8399bf;
+    --fa-fg-eeeeee: #d9edf9;
+    --fa-fg-ff0000: #ff0000;
+    --fa-fg-ffffff: #d9edf9;
+  }
+}
+/* end ficaquarium palette */
+
+/* ficaquarium font */
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-ext-700-italic.woff2) format('woff2');
+  unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/alegreya-sans/alegreya-sans-latin-700-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* end ficaquarium font */
+
 /* == CORE: basic functional layout
 https://otwcode.github.io/docs/stylesheets-views.html#core
 */
 
 body, .toggled form, .dynamic form, .secondary, .dropdown {
-  background: #fff;
-  color: #2a2a2a;
-  font: 100%/1.125 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
+  background: var(--fa-bg-ffffff);
+  color: var(--fa-fg-2a2a2a);
+  font: 100%/1.125 'Alegreya Sans', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, Helvetica, sans-serif, 'GNU Unifont';
   margin: 0;
   padding: 0;
 }
 
 .heading {
-  font-family: Georgia, serif;
+  font-family: 'Alegreya Sans', Georgia, serif;
 }
 
 a, a:link {
-  color: #900;
+  color: var(--fa-fg-990000);
   text-decoration: none;
 }
 
@@ -33,7 +276,7 @@ a, a:link {
 }
 
 li.blurb, fieldset, form dl {
-  border: 1px solid #ddd;
+  border: 1px solid var(--fa-bd-dddddd);
   padding: 1em;
   overflow: hidden;
 }
